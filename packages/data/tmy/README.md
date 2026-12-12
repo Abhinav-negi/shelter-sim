@@ -1,6 +1,6 @@
 # Bundled TMY — provenance and reproduction
 
-T-27 (`log/AREA-C-data-layer.md`). **Every number in these five files is downloaded, never
+**Every number in these five files is downloaded, never
 hand-authored.** This file records exactly how, so a judge or a teammate can reproduce it.
 
 ## What these are, honestly
@@ -9,8 +9,8 @@ These are **not** a multi-decade, statistically-blended ASHRAE-style TMY (a "typ
 meteorological year" built by picking the most representative month from ~20+ years of
 record). They are **NASA POWER MERRA-2/SYN1deg reanalysis data for one real calendar year,
 2023**, at hourly resolution. Call them "bundled annual weather," not "TMY," when precision
-matters — the filename/task name is inherited from the ledger's own title. A real multi-year
-TMY construction is out of scope for this task; see `LOG.md` §6 rule 12 (nothing outside the
+matters — the "TMY" name is historical. A real multi-year
+TMY construction was out of scope (nothing outside the
 eleven energy pathways gets built without a written justification, and a TMY-construction
 statistical pipeline was never scoped here).
 
@@ -45,7 +45,7 @@ only the normalised `WeatherSeries` output is bundled.
 | Jaisalmer (hot-dry contrast) | `jaisalmer` | 26.9157, 70.9083 | 173.4 m                      | 225 m                              | `https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_LW_DWN,WS2M,RH2M,PS&community=RE&longitude=70.9083&latitude=26.9157&start=20230101&end=20231231&format=JSON` |
 
 Retrieval date for all five: **2026-09-16**. Query parameters `community=RE`, `format=JSON`, no
-API key required (NASA POWER is keyless, `LOG.md` §7.16). Re-running the URL above reproduces
+API key required (NASA POWER is keyless). Re-running the URL above reproduces
 the raw response this bundle was built from (subject to NASA POWER's own archive being stable —
 MERRA-2 reanalysis is not revised after the fact, so a re-fetch should match closely).
 
@@ -66,7 +66,7 @@ behaviour for two nearby points, not a defect in `parseNasaPower`/`normaliseWeat
 
 ## Ground-albedo series
 
-`Site.groundAlbedo` (`LOG.md` §7.5) takes a per-timestep series; there is deliberately no
+`Site.groundAlbedo` takes a per-timestep series; there is deliberately no
 `snowCover` field on `WeatherSeries` (§7.6). Each file therefore carries one extra field beyond
 the `WeatherSeries` shape, `groundAlbedo: number[]` (one value per hour, same length as every
 other array), read separately by `groundAlbedoById()` in `../src/tmy.ts` — **`tmyById()` itself
@@ -105,13 +105,13 @@ extraterrestrial horizontal irradiance I0 that day) > 0.5` (`I0` from `@shelter/
 
 ## Files
 
-| File             | Rows  | Bytes                                          |
-| ---------------- | ----- | ---------------------------------------------- |
-| `leh.json`       | 8,760 | see Evidence block, `log/AREA-C-data-layer.md` |
-| `kargil.json`    | 8,760 | ″                                              |
-| `drass.json`     | 8,760 | ″                                              |
-| `nubra.json`     | 8,760 | ″                                              |
-| `jaisalmer.json` | 8,760 | ″                                              |
+| File             | Rows  |
+| ---------------- | ----- |
+| `leh.json`       | 8,760 |
+| `kargil.json`    | 8,760 |
+| `drass.json`     | 8,760 |
+| `nubra.json`     | 8,760 |
+| `jaisalmer.json` | 8,760 |
 
 Loaded via `tmyById(id)` / `groundAlbedoById(id)` / `TMY_LOCATIONS` in `../src/tmy.ts`. No
 network access anywhere in this package (`packages/data/src/weather/*`'s own header comment,

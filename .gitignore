@@ -9,13 +9,27 @@ dist/
 *.db-journal
 prisma/dev.db*
 apps/web/prisma/schema.generated.prisma
-.work/BOARD.md
+.work/
 coverage/
 test-output/
 
-# T-66 (log/AREA-J/T-66.md) -- apps/web/scripts/build-static.mjs's own
+# apps/web/scripts/build-static.mjs's own
 # throwaway build directory and its generated output. Regenerate with
 # `node apps/web/scripts/build-static.mjs`; never hand-edited or committed,
 # same convention as dist/ and .next/ above.
 apps/web/.export-scratch/
 apps/web/static-export/
+
+# Personal working notes, agent instructions and tool output: not for the repo.
+/graphify-out/
+/ledger/
+/log/
+/.claude/
+CLAUDE.md
+AGENTS.md
+/ORCHESTRATOR.md
+/LOG.md
+/STUDIO.md
+/REBUILD.md
+/ARCHITECTURE-STUDIO.md
+/plan.md

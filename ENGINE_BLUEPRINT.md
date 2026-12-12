@@ -3,7 +3,7 @@
 
 **Audience:** the whole team, including everyone with a CS/IT background and no physics coursework.
 **Scope:** the *engine* — the thing that turns a description of a building into a temperature curve. Not the UI, not the deck, not the schedule.
-**Status:** this document supersedes `../BLUEPRINT.md` Parts 1–8 for engine work. Where the two disagree, this one is right — the defects found in `../AUDIT.md` have been corrected here.
+**Note:** this was written as the design reference before the engine was built. It mentions an earlier `BLUEPRINT.md` and an `AUDIT.md` review; those were internal notes and are not in this repository. Where this document and the code disagree, [`EQUATIONS.md`](EQUATIONS.md) follows the code.
 
 ---
 

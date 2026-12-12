@@ -189,7 +189,7 @@ one indoor-air node. Both shapes it applies to (box, cylinder; dome is 1-storey 
     faces of the slab (top and bottom) to the same air node.
   - `kind: 'rock'`, `surfaceAreaToRoom = 2 * footprint`.
   These constants are approximations, not measured values -- exactly the kind of simplification
-  LOG.md rule 13 requires disclosing, not hiding; the UI must label 2 storeys as an approximation.
+  the project discloses rather than hides; the UI must label 2 storeys as an approximation.
 
 ## 4. `POST /api/simulate/preview`
 
@@ -254,7 +254,7 @@ year **2023** (matches the bundled TMY / `defaults.date`):
    response would otherwise be UTC with no offset to read -- `RawWeather.startHour` is documented as a
    *local* clock hour, so this also fixes correctness, not just the offset). Falls back to NASA POWER
    (`nasaPowerUrl`/`parseNasaPower`) on any Open-Meteo failure (network, non-2xx, parse, or
-   `normaliseWeather` validation). If both fail: throws, **no fallback to a preset site** (ledger rule --
+   `normaliseWeather` validation). If both fail: throws, **no fallback to a preset site** (project rule --
    weather values are never invented).
 3. **Normalise** -- `@shelter/data`'s `normaliseWeather` (gap-fill, Erbs DNI/DHI, Swinbank LW_down,
    resample to 3600 s).

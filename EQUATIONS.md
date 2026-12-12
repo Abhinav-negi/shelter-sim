@@ -1,18 +1,18 @@
 # EQUATIONS.md — ShelterSim governing equations, citations and simplifications
 
-> Task T-64 (`log/AREA-I-validation-credibility.md`). Every equation the engine
-> implements: symbols and units, literature citation, the `BLUEPRINT.md` /
-> `ENGINE_BLUEPRINT.md` section it came from, the `file:function` that implements
-> it, and the simplification taken at each step with its ceiling and upgrade path.
-> Documentation only — this file adds no code and edits no historical `.md`.
+> Every equation the engine implements: symbols and units, literature citation,
+> the [`ENGINE_BLUEPRINT.md`](ENGINE_BLUEPRINT.md) section it came from, the
+> `file:function` that implements it, and the simplification taken at each step
+> with its ceiling and upgrade path.
 >
-> **How this document was built:** by reading `log/CONTRACTS.md` §7.10 ("The
-> physics, restated" — the primary source, already anchored and cited) and then
-> every exported function in `packages/engine/src/{solar,surfaces,loads,envelope,
-storage,solve}/`, plus `packages/engine/src/constants.ts`, `air.ts` and
-> `units.ts`. Where the code and `BLUEPRINT.md`/`ENGINE_BLUEPRINT.md` disagree,
-> **this document follows the code** (`log/CONTRACTS.md` §9, and see "Three
+> Built by reading every exported function in
+> `packages/engine/src/{solar,surfaces,loads,envelope,storage,solve}/`, plus
+> `packages/engine/src/constants.ts`, `air.ts` and `units.ts`. Where the code and
+> `ENGINE_BLUEPRINT.md` disagree, **this document follows the code** (see "Three
 > spot-checks" near the end of this file).
+>
+> Citations of `LOG.md`, `log/…`, `CONTRACTS.md` and `BLUEPRINT.md` below point
+> to internal build notes that are not part of this repository.
 
 ---
 
