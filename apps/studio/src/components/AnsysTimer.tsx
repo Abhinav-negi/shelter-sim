@@ -32,7 +32,12 @@ export function AnsysTimer({
   return (
     <span className="flex shrink-0 items-center gap-2 text-xs text-ink-muted">
       <span className="font-mono tabular-nums">ANSYS running · {formatElapsed(now - startMs)}</span>
-      <Button variant="ghost" onClick={onCancel} disabled={cancelling} className="px-2 py-1 text-xs">
+      <Button
+        variant="ghost"
+        onClick={onCancel}
+        disabled={cancelling}
+        className="px-2 py-1 text-xs"
+      >
         {cancelling ? 'Cancelling…' : 'Cancel'}
       </Button>
     </span>

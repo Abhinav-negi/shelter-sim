@@ -67,7 +67,11 @@ export function HeatFlowChart({ result }: { result: ResultJson }) {
                 />
                 <div
                   className="absolute inset-y-0 rounded-[1px] bg-accent"
-                  style={{ left: `${barLeft}%`, width: `${barWidth}%`, opacity: d.value >= 0 ? 1 : 0.55 }}
+                  style={{
+                    left: `${barLeft}%`,
+                    width: `${barWidth}%`,
+                    opacity: d.value >= 0 ? 1 : 0.55,
+                  }}
                 />
               </div>
               <span className="w-24 shrink-0 text-right font-mono text-xs text-ink-muted">

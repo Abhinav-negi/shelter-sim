@@ -15,7 +15,13 @@ import { jsonResponse, loadFixture } from './helpers/fetch.js';
 const OPEN_METEO_FIXTURE = loadFixture('open-meteo-shimla-2023.json');
 const NASA_FIXTURE = loadFixture('nasa-power-shimla-3day.json');
 
-const SHIMLA: CustomLocation = { kind: 'custom', name: 'Shimla', lat: 31.10442, lon: 77.16662, elevation: 2073 };
+const SHIMLA: CustomLocation = {
+  kind: 'custom',
+  name: 'Shimla',
+  lat: 31.10442,
+  lon: 77.16662,
+  elevation: 2073,
+};
 
 function meanOf(arr: Float64Array): number {
   let sum = 0;
@@ -58,6 +64,8 @@ describe('resolveCustomWeather', () => {
 
   it('both sources failing throws UpstreamUnavailableError -- never invents a value or falls back to a preset', async () => {
     const fetchImpl = (async () => jsonResponse({}, false, 500)) as unknown as typeof fetch;
-    await expect(resolveCustomWeather(SHIMLA, fetchImpl)).rejects.toBeInstanceOf(UpstreamUnavailableError);
+    await expect(resolveCustomWeather(SHIMLA, fetchImpl)).rejects.toBeInstanceOf(
+      UpstreamUnavailableError,
+    );
   });
 });

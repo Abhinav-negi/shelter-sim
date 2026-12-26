@@ -80,7 +80,9 @@ async function waitForHttpOk(url, timeoutMs) {
 
 async function startScratchServer() {
   const tsx = path.join(REPO_ROOT, 'node_modules/.bin/tsx');
-  spawnTracked(tsx, [path.join(__dirname, 'scratch-server.mjs'), String(SERVER_PORT)], { cwd: REPO_ROOT });
+  spawnTracked(tsx, [path.join(__dirname, 'scratch-server.mjs'), String(SERVER_PORT)], {
+    cwd: REPO_ROOT,
+  });
   await waitForHttpOk(`http://127.0.0.1:${SERVER_PORT}/api/health`, 30000);
   console.log(`[flow] scratch studio-server up on ${SERVER_PORT}`);
 }
@@ -89,13 +91,17 @@ async function buildStudio() {
   const vite = path.join(REPO_ROOT, 'apps/studio/node_modules/.bin/vite');
   await new Promise((resolve, reject) => {
     const build = spawnTracked(vite, ['build'], { cwd: path.join(REPO_ROOT, 'apps/studio') });
-    build.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`vite build exited ${code}`))));
+    build.on('exit', (code) =>
+      code === 0 ? resolve() : reject(new Error(`vite build exited ${code}`)),
+    );
   });
 }
 
 async function startPreview() {
   const vite = path.join(REPO_ROOT, 'apps/studio/node_modules/.bin/vite');
-  spawnTracked(vite, ['preview', '--config', path.join(__dirname, 'preview.config.mjs')], { cwd: REPO_ROOT });
+  spawnTracked(vite, ['preview', '--config', path.join(__dirname, 'preview.config.mjs')], {
+    cwd: REPO_ROOT,
+  });
   await waitForHttpOk(BASE_URL, 30000);
   console.log(`[flow] preview up on ${PREVIEW_PORT}`);
 }
@@ -114,7 +120,10 @@ function patchDiffScore(imgA, imgB, x, y, half = 24) {
   for (let yy = y0; yy < y1; yy++) {
     for (let xx = x0; xx < x1; xx++) {
       const i = (yy * imgA.width + xx) * 4;
-      diff += Math.abs(imgA.data[i] - imgB.data[i]) + Math.abs(imgA.data[i + 1] - imgB.data[i + 1]) + Math.abs(imgA.data[i + 2] - imgB.data[i + 2]);
+      diff +=
+        Math.abs(imgA.data[i] - imgB.data[i]) +
+        Math.abs(imgA.data[i + 1] - imgB.data[i + 1]) +
+        Math.abs(imgA.data[i + 2] - imgB.data[i + 2]);
     }
   }
   return diff;
@@ -169,7 +178,8 @@ async function runFlow() {
         const text = msg.text();
         const url = msg.location()?.url ?? '';
         const isAllowedAuthCheck = ALLOWED_NETWORK_ERROR.test(text) && url.includes('/api/auth/me');
-        if (!ALLOWED_WARNING.test(text) && !isAllowedAuthCheck) consoleErrors.push(`${text} (${url})`);
+        if (!ALLOWED_WARNING.test(text) && !isAllowedAuthCheck)
+          consoleErrors.push(`${text} (${url})`);
       }
     });
     page.on('pageerror', (err) => consoleErrors.push(`pageerror: ${err.message}`));
@@ -180,7 +190,8 @@ async function runFlow() {
     // rather than guessing at timing.
     let previewRequestCount = 0;
     page.on('requestfinished', (req) => {
-      if (req.method() === 'POST' && req.url().includes('/api/simulate/preview')) previewRequestCount++;
+      if (req.method() === 'POST' && req.url().includes('/api/simulate/preview'))
+        previewRequestCount++;
     });
 
     const email = `q1-e2e-${Date.now()}@example.com`;
@@ -208,8 +219,14 @@ async function runFlow() {
 
     // S1: only the side panels scroll, never the page itself (Segmented's
     // sr-only radios once escaped the panel and stretched <html>).
-    const pageScroll = await page.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
-    check(`Studio page itself does not scroll (${pageScroll[0]} <= ${pageScroll[1]})`, pageScroll[0] <= pageScroll[1] + 1);
+    const pageScroll = await page.evaluate(() => [
+      document.documentElement.scrollHeight,
+      innerHeight,
+    ]);
+    check(
+      `Studio page itself does not scroll (${pageScroll[0]} <= ${pageScroll[1]})`,
+      pageScroll[0] <= pageScroll[1] + 1,
+    );
 
     // 3. Change width -- the viewer bounding box grows. Length is pinned
     // large first: F2c's camera auto-frames to `max(lengthM, widthM)`, so if
@@ -267,7 +284,12 @@ async function runFlow() {
     check('typed South window value committed', (await southWindowInput.inputValue()) === '10');
     await page.waitForTimeout(700);
     const afterTypeImg = decodePng(await canvas.screenshot());
-    const modelDiff = patchDiffScore(beforeTypeImg, afterTypeImg, southWindowPos.x, southWindowPos.y);
+    const modelDiff = patchDiffScore(
+      beforeTypeImg,
+      afterTypeImg,
+      southWindowPos.x,
+      southWindowPos.y,
+    );
     console.log('[flow] South window patch diff score', modelDiff);
     check('typing South window updates the 3D model', modelDiff > 500);
     check('typing South window reruns the preview', previewRequestCount > beforeTypeCount);
@@ -282,7 +304,10 @@ async function runFlow() {
     const beforeShapeCount = previewRequestCount;
     await page.locator('label:has(input[value="cylinder"])').click();
     await page.waitForTimeout(700);
-    check('cylinder shape selected', await page.getByRole('radio', { name: 'Cylinder' }).isChecked());
+    check(
+      'cylinder shape selected',
+      await page.getByRole('radio', { name: 'Cylinder' }).isChecked(),
+    );
     check('switching to cylinder reruns the preview', previewRequestCount > beforeShapeCount);
     await page.waitForSelector('text=Indoor vs outdoor', { timeout: 15000 });
     check('preview OK after switching to cylinder', true);
@@ -306,12 +331,18 @@ async function runFlow() {
     await page.mouse.click(canvasBox.x + partPos.x, canvasBox.y + partPos.y);
     await page.waitForTimeout(200);
     const selection = await page.evaluate(() => window.__g4GetSelection());
-    check('clicking the South window in 3D selects window:S', selection.selectedPart === 'window:S');
+    check(
+      'clicking the South window in 3D selects window:S',
+      selection.selectedPart === 'window:S',
+    );
     const southWindowRow = page.locator('label:text-is("South window")').locator('xpath=..');
     const rowClass = (await southWindowRow.getAttribute('class')) ?? '';
     check('Openings/South window field is highlighted', /outline-accent/.test(rowClass));
     await page.waitForTimeout(400);
-    check('selecting a part in 3D does not rerun the preview', previewRequestCount === beforeClickCount);
+    check(
+      'selecting a part in 3D does not rerun the preview',
+      previewRequestCount === beforeClickCount,
+    );
 
     // 4. Preview completes.
     await page.waitForSelector('text=Indoor vs outdoor', { timeout: 15000 });
@@ -326,8 +357,14 @@ async function runFlow() {
     // 5b. (Q2) Save + reload -> shape and storeys persist.
     await page.reload();
     await page.waitForSelector('canvas', { timeout: 15000 });
-    check('reloaded design keeps cylinder shape', await page.getByRole('radio', { name: 'Cylinder' }).isChecked());
-    check('reloaded design keeps 2 storeys', await page.getByRole('radio', { name: '2' }).isChecked());
+    check(
+      'reloaded design keeps cylinder shape',
+      await page.getByRole('radio', { name: 'Cylinder' }).isChecked(),
+    );
+    check(
+      'reloaded design keeps 2 storeys',
+      await page.getByRole('radio', { name: '2' }).isChecked(),
+    );
 
     // 6. Run saved.
     await page.click('text=Save run');
@@ -377,8 +414,14 @@ async function runFlow() {
     const { id: oldShapeId } = await insertRes.json();
     await page.goto(`${BASE_URL}/app/design/${oldShapeId}`);
     await page.waitForSelector('canvas', { timeout: 15000 });
-    check('design with no shape/storeys keys opens as Box', await page.getByRole('radio', { name: 'Box' }).isChecked());
-    check('design with no shape/storeys keys opens at 1 storey', await page.getByRole('radio', { name: '1' }).isChecked());
+    check(
+      'design with no shape/storeys keys opens as Box',
+      await page.getByRole('radio', { name: 'Box' }).isChecked(),
+    );
+    check(
+      'design with no shape/storeys keys opens at 1 storey',
+      await page.getByRole('radio', { name: '1' }).isChecked(),
+    );
 
     // 9. Logout -- A2.md condition 5: AppShell's own Log out (now next to
     // "Studio" in the header, replacing Dashboard's) navigates to `/`, not
@@ -394,7 +437,10 @@ async function runFlow() {
     check('/app redirects to /login when logged out', true);
 
     if (consoleErrors.length > 0) console.error('[flow] console errors:', consoleErrors);
-    check(`0 unexpected console errors (${consoleErrors.length} found)`, consoleErrors.length === 0);
+    check(
+      `0 unexpected console errors (${consoleErrors.length} found)`,
+      consoleErrors.length === 0,
+    );
 
     await context.close();
   } finally {

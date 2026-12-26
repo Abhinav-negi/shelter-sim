@@ -34,7 +34,12 @@ export function SliderField({
 }: SliderFieldProps) {
   const id = useId();
   return (
-    <FieldRow label={label} htmlFor={id} {...(hint !== undefined ? { hint } : {})} {...(part !== undefined ? { part } : {})}>
+    <FieldRow
+      label={label}
+      htmlFor={id}
+      {...(hint !== undefined ? { hint } : {})}
+      {...(part !== undefined ? { part } : {})}
+    >
       <div className="flex items-center gap-3">
         <Slider
           id={id}

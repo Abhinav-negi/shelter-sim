@@ -11,9 +11,7 @@ const env = loadEnv();
 // server boot needs both -- fail fast with a clear message rather than
 // serving auth/design/simulation routes that can never work (condition 5).
 if (!env.MONGODB_URI || !env.JWT_SECRET) {
-  console.error(
-    '[studio-server] MONGODB_URI and JWT_SECRET must both be set to start the server.',
-  );
+  console.error('[studio-server] MONGODB_URI and JWT_SECRET must both be set to start the server.');
   process.exit(1);
 }
 

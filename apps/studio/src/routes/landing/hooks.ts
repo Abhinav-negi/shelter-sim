@@ -10,7 +10,9 @@ import { readStoredTheme } from '../../lib/theme';
  *  scroll-reveal transition — is gated on this being false (condition 3). */
 export function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
 
   useEffect(() => {
@@ -34,7 +36,9 @@ export function useReducedMotion(): boolean {
  *  compass ring at 390px when it was applied unconditionally. */
 export function useMinWidth(minWidthPx: number): boolean {
   const query = `(min-width: ${minWidthPx}px)`;
-  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+  const [matches, setMatches] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches,
+  );
 
   useEffect(() => {
     const media = window.matchMedia(query);
@@ -56,9 +60,12 @@ export function useInView<T extends Element>(threshold = 0): [RefObject<T | null
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setInView((was) => was || (entry?.isIntersecting ?? false)), {
-      threshold,
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView((was) => was || (entry?.isIntersecting ?? false)),
+      {
+        threshold,
+      },
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, [threshold]);
@@ -71,7 +78,12 @@ export function useInView<T extends Element>(threshold = 0): [RefObject<T | null
  *  `from`) when `active` is false — reduced motion, or options not loaded
  *  yet. `cycleMs` is the full dawn->dusk->dawn period: slow and purposeful,
  *  not a spinner. */
-export function useAnimatedHour(active: boolean, from: number, to: number, cycleMs = 90_000): number {
+export function useAnimatedHour(
+  active: boolean,
+  from: number,
+  to: number,
+  cycleMs = 90_000,
+): number {
   const [hour, setHour] = useState(from);
 
   useEffect(() => {

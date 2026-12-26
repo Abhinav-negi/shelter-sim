@@ -48,7 +48,11 @@ function tanHalf(fovDeg: number): number {
 /** Camera distance (world units, along the fixed F2 direction ratios) that
  *  keeps a `footprint`-sized scene framed on a canvas of the given `aspect`
  *  (width/height) and vertical FOV. See file header for the model. */
-export function cameraDistance(footprint: number, aspect: number, vFovDeg: number = CAMERA_FOV_DEG): number {
+export function cameraDistance(
+  footprint: number,
+  aspect: number,
+  vFovDeg: number = CAMERA_FOV_DEG,
+): number {
   const tanHalfVFovBase = tanHalf(CAMERA_FOV_DEG);
   // tan(halfHFov) = tan(halfVFov) * aspect, directly from `hFov =
   // 2*atan(tan(vFov/2)*aspect)` — the atan/tan cancel, no need to round-trip

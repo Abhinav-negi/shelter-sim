@@ -1,6 +1,12 @@
 import type { Options, ShelterDesign } from '@shelter/studio-server';
 import { describe, expect, it } from 'vitest';
-import { buildSceneGeometry, CYLINDER_SECTORS, DOME_BANDS, DOME_SECTORS, orientationForAzimuth } from './geometry';
+import {
+  buildSceneGeometry,
+  CYLINDER_SECTORS,
+  DOME_BANDS,
+  DOME_SECTORS,
+  orientationForAzimuth,
+} from './geometry';
 
 function makeOptions(): Options {
   return {
@@ -66,7 +72,8 @@ describe('buildSceneGeometry', () => {
 
   it('corner joints are mitred: every wall reports its full outer (corner-to-corner) length, not a trimmed one', () => {
     const g = buildSceneGeometry(makeDesign({ lengthM: 5, widthM: 6 }), options);
-    const facadeWidth = (o: 'E' | 'W' | 'S' | 'N') => g.walls.find((w) => w.orientation === o)!.facadeWidth;
+    const facadeWidth = (o: 'E' | 'W' | 'S' | 'N') =>
+      g.walls.find((w) => w.orientation === o)!.facadeWidth;
 
     // S/N run the lengthM span, E/W run the widthM span — none of them
     // trimmed by wallThicknessM (the mitre taper that keeps interior
@@ -169,7 +176,10 @@ describe('buildSceneGeometry', () => {
     });
 
     it('storeys:2 doubles buildingHeightM (2h), matching the shared box/cylinder rule', () => {
-      const g = buildSceneGeometry(makeDesign({ shape: 'cylinder', lengthM: 8, heightM: 3, storeys: 2 }), options);
+      const g = buildSceneGeometry(
+        makeDesign({ shape: 'cylinder', lengthM: 8, heightM: 3, storeys: 2 }),
+        options,
+      );
       expect(g.buildingHeightM).toBeCloseTo(6, 9);
     });
   });
@@ -200,8 +210,14 @@ describe('buildSceneGeometry', () => {
       const g = buildSceneGeometry(design, options);
       const r = design.lengthM / 2;
       for (const facet of g.domeFacets) {
-        expect(facet.radiusLow).toBeCloseTo(Math.sqrt(r * r - facet.heightLow * facet.heightLow), 9);
-        expect(facet.radiusHigh).toBeCloseTo(Math.sqrt(r * r - facet.heightHigh * facet.heightHigh), 9);
+        expect(facet.radiusLow).toBeCloseTo(
+          Math.sqrt(r * r - facet.heightLow * facet.heightLow),
+          9,
+        );
+        expect(facet.radiusHigh).toBeCloseTo(
+          Math.sqrt(r * r - facet.heightHigh * facet.heightHigh),
+          9,
+        );
       }
     });
 
@@ -242,7 +258,11 @@ describe('buildSceneGeometry', () => {
       // (~0.85m) is shorter than the fixed 0.9m sill + 0.3m lintel margin, so
       // windowRect used to clamp every dome facet's window to null regardless
       // of WWR.
-      const design = makeDesign({ shape: 'dome', lengthM: 5, windowWwr: { S: 0.3, E: 0, W: 0, N: 0 } });
+      const design = makeDesign({
+        shape: 'dome',
+        lengthM: 5,
+        windowWwr: { S: 0.3, E: 0, W: 0, N: 0 },
+      });
       const g = buildSceneGeometry(design, options);
       const halfAngle = (180 / DOME_SECTORS) * (Math.PI / 180);
       const southWalls = g.domeFacets.filter((f) => f.kind === 'wall' && f.orientation === 'S');
@@ -258,7 +278,10 @@ describe('buildSceneGeometry', () => {
         // Facet area: same flat-trapezoid formula the other dome tests above use.
         const halfBottom = facet.radiusLow * Math.sin(halfAngle);
         const halfTop = facet.radiusHigh * Math.sin(halfAngle);
-        const slantHeight = Math.hypot(facet.radiusHigh - facet.radiusLow, facet.heightHigh - facet.heightLow);
+        const slantHeight = Math.hypot(
+          facet.radiusHigh - facet.radiusLow,
+          facet.heightHigh - facet.heightLow,
+        );
         const facetArea = (halfBottom + halfTop) * slantHeight;
         expect(width * height).toBeLessThanOrEqual(facetArea + 1e-9);
 

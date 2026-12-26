@@ -93,46 +93,40 @@ let cached: Options | undefined;
 export function buildOptions(): Options {
   if (cached) return cached;
   cached = {
-    locations: TMY_LOCATIONS.map(
-      (l): LocationOption => ({
-        id: l.id,
-        name: l.name,
-        latitude: l.latitude,
-        longitude: l.longitude,
-        elevation: l.elevation,
-      }),
-    ),
-    presets: PRESETS.map(
-      (p): PresetOption => ({
-        id: p.id,
-        name: p.name,
-        description: p.description,
-        locationId: p.locationId,
-        thicknessM: presetThicknessM(p.request.building.surfaces),
-      }),
-    ),
-    materials: MATERIALS.map(
-      (m): MaterialOption => ({
-        id: m.id,
-        name: m.name,
-        category: m.category,
-        conductivity: m.k,
-        defaultThicknessM: defaultThicknessM(m.id, m.category),
-        ...(m.blurb !== undefined ? { blurb: m.blurb } : {}),
-      }),
-    ),
-    glazings: GLAZING.map(
-      (g): GlazingOption => ({
-        id: g.id,
-        name: g.name,
-        U: g.U,
-        SHGC: g.SHGC,
-        ...(g.blurb !== undefined ? { blurb: g.blurb } : {}),
-      }),
-    ),
-    occupancyPresets: OCCUPANCY_PRESETS.map(
-      (o): OccupancyPresetOption => ({ id: o.id, name: o.name, blurb: o.blurb }),
-    ),
+    locations: TMY_LOCATIONS.map((l): LocationOption => ({
+      id: l.id,
+      name: l.name,
+      latitude: l.latitude,
+      longitude: l.longitude,
+      elevation: l.elevation,
+    })),
+    presets: PRESETS.map((p): PresetOption => ({
+      id: p.id,
+      name: p.name,
+      description: p.description,
+      locationId: p.locationId,
+      thicknessM: presetThicknessM(p.request.building.surfaces),
+    })),
+    materials: MATERIALS.map((m): MaterialOption => ({
+      id: m.id,
+      name: m.name,
+      category: m.category,
+      conductivity: m.k,
+      defaultThicknessM: defaultThicknessM(m.id, m.category),
+      ...(m.blurb !== undefined ? { blurb: m.blurb } : {}),
+    })),
+    glazings: GLAZING.map((g): GlazingOption => ({
+      id: g.id,
+      name: g.name,
+      U: g.U,
+      SHGC: g.SHGC,
+      ...(g.blurb !== undefined ? { blurb: g.blurb } : {}),
+    })),
+    occupancyPresets: OCCUPANCY_PRESETS.map((o): OccupancyPresetOption => ({
+      id: o.id,
+      name: o.name,
+      blurb: o.blurb,
+    })),
     defaults: DEFAULTS,
     ranges: {
       azimuthDeg: { min: -180, max: 180 },

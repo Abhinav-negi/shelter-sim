@@ -50,17 +50,21 @@ const authRoutes: FastifyPluginAsync<AuthRoutesOptions> = async (
     });
   }
 
-  app.post('/api/auth/register', { schema: { body: registerBodySchema } }, async (request, reply) => {
-    const { email, password, name } = request.body as {
-      email: string;
-      password: string;
-      name: string;
-    };
-    const user = await registerUser(email, name, password);
-    setAuthCookie(reply, app.jwt.sign({ sub: user.id }));
-    reply.code(201);
-    return { user };
-  });
+  app.post(
+    '/api/auth/register',
+    { schema: { body: registerBodySchema } },
+    async (request, reply) => {
+      const { email, password, name } = request.body as {
+        email: string;
+        password: string;
+        name: string;
+      };
+      const user = await registerUser(email, name, password);
+      setAuthCookie(reply, app.jwt.sign({ sub: user.id }));
+      reply.code(201);
+      return { user };
+    },
+  );
 
   app.post('/api/auth/login', { schema: { body: loginBodySchema } }, async (request, reply) => {
     const { email, password } = request.body as { email: string; password: string };

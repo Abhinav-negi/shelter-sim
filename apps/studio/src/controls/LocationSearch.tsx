@@ -26,7 +26,9 @@ export function LocationSearch({ onSelect }: LocationSearchProps) {
         aria-label="Search for a location"
       />
       {search.status === 'loading' && <p className="text-xs text-ink-muted">Searching…</p>}
-      {search.status === 'error' && <p className="text-xs text-thermal-hottest">Could not search locations. {search.error}</p>}
+      {search.status === 'error' && (
+        <p className="text-xs text-thermal-hottest">Could not search locations. {search.error}</p>
+      )}
       {search.status === 'done' && search.data && search.data.length === 0 && (
         <p className="text-xs text-ink-muted">No matches.</p>
       )}

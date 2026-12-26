@@ -35,7 +35,13 @@ const design: ShelterDesign = {
   occupancyPresetId: 'familyLivestock',
 };
 
-const summary = { id: 'd1', name: 'Byre', design, createdAt: '2024-01-01T00:00:00Z', updatedAt: '2024-01-01T00:00:00Z' };
+const summary = {
+  id: 'd1',
+  name: 'Byre',
+  design,
+  createdAt: '2024-01-01T00:00:00Z',
+  updatedAt: '2024-01-01T00:00:00Z',
+};
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn());

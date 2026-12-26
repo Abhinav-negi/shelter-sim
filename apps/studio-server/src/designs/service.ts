@@ -27,7 +27,9 @@ function toSummary(doc: HydratedDocument<DesignDoc>): DesignSummary {
     id: doc._id.toString(),
     name: doc.name,
     design: doc.design,
-    ansysStartedAt: doc.ansysStartedAt ? (doc.ansysStartedAt as unknown as Date).toISOString() : null,
+    ansysStartedAt: doc.ansysStartedAt
+      ? (doc.ansysStartedAt as unknown as Date).toISOString()
+      : null,
     createdAt: (doc.createdAt as unknown as Date).toISOString(),
     updatedAt: (doc.updatedAt as unknown as Date).toISOString(),
   };

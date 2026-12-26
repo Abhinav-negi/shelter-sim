@@ -37,7 +37,13 @@ describe('weatherCache (mongoose connected)', () => {
     // Distinct coords from weather.resolve.test.ts's fixture-matching point
     // -- this suite runs in its own vitest worker/module registry, but keep
     // the cache key obviously scoped to this file regardless.
-    const loc: CustomLocation = { kind: 'custom', name: 'Shimla (cache test)', lat: 31.11, lon: 77.17, elevation: 2073 };
+    const loc: CustomLocation = {
+      kind: 'custom',
+      name: 'Shimla (cache test)',
+      lat: 31.11,
+      lon: 77.17,
+      elevation: 2073,
+    };
 
     const first = await resolveCustomWeather(loc, fetchImpl);
     expect(calls).toBe(1);

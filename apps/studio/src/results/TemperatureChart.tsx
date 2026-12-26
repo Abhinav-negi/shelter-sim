@@ -25,7 +25,13 @@ interface TooltipPoint {
   outdoor: number;
 }
 
-function ChartTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: TooltipPoint }> }) {
+function ChartTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: Array<{ payload: TooltipPoint }>;
+}) {
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
   if (!point) return null;
@@ -87,8 +93,20 @@ export function TemperatureChart({ result }: { result: ResultJson }) {
           />
           <ReferenceLine y={0} stroke="var(--ink-muted)" strokeDasharray="3 3" />
           <Tooltip content={<ChartTooltip />} />
-          <Line dataKey="outdoor" stroke={OUTDOOR_COLOR} dot={false} strokeWidth={2} isAnimationActive={false} />
-          <Line dataKey="indoor" stroke={INDOOR_COLOR} dot={false} strokeWidth={2} isAnimationActive={false} />
+          <Line
+            dataKey="outdoor"
+            stroke={OUTDOOR_COLOR}
+            dot={false}
+            strokeWidth={2}
+            isAnimationActive={false}
+          />
+          <Line
+            dataKey="indoor"
+            stroke={INDOOR_COLOR}
+            dot={false}
+            strokeWidth={2}
+            isAnimationActive={false}
+          />
         </LineChart>
       </ResponsiveContainer>
     </div>

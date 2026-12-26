@@ -35,7 +35,12 @@ const KPI_DEFS: KpiDef[] = [
   { key: 'decrementFactor', label: 'Decrement factor', unit: '', decimals: 2 },
   { key: 'timeLagHours', label: 'Time lag', unit: 'h', decimals: 1 },
   { key: 'auxEnergyKWhPerDay', label: 'Auxiliary heat', unit: 'kWh/day', decimals: 1 },
-  { key: 'keroseneEquivalentLitresPerYear', label: 'Kerosene equivalent', unit: 'L/yr', decimals: 0 },
+  {
+    key: 'keroseneEquivalentLitresPerYear',
+    label: 'Kerosene equivalent',
+    unit: 'L/yr',
+    decimals: 0,
+  },
 ];
 
 export interface KpiCell {

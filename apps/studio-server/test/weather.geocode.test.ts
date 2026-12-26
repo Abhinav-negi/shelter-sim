@@ -11,7 +11,9 @@ const GEOCODE_FIXTURE = loadFixture('geocode-shimla.json');
 
 describe('GET /api/locations/search', () => {
   it('returns [{name,country,admin1,lat,lon,elevation}] (<=8) from the geocoding fixture', async () => {
-    const app = buildApp({ fetchImpl: (async () => jsonResponse(GEOCODE_FIXTURE)) as unknown as typeof fetch });
+    const app = buildApp({
+      fetchImpl: (async () => jsonResponse(GEOCODE_FIXTURE)) as unknown as typeof fetch,
+    });
     const res = await app.inject({ method: 'GET', url: '/api/locations/search?q=Shimla' });
     expect(res.statusCode).toBe(200);
     const body = res.json();

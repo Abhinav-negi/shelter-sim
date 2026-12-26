@@ -16,7 +16,9 @@ import type { OverlayDesign } from './compare/OverlayChart';
 // recharts is a big dependency — lazy so Dashboard/Compare's own shell stays
 // light until 2+ designs with runs are actually picked (same reasoning as
 // Studio.tsx's ResultsPanel/Landing.tsx's TemperatureChart).
-const OverlayChart = lazy(() => import('./compare/OverlayChart').then((m) => ({ default: m.OverlayChart })));
+const OverlayChart = lazy(() =>
+  import('./compare/OverlayChart').then((m) => ({ default: m.OverlayChart })),
+);
 
 const MAX_SELECTED = 4;
 const MIN_SELECTED = 2;
@@ -107,7 +109,9 @@ export function Compare() {
   // Drop any ?ids= that don't match a real design, once, after the list loads.
   useEffect(() => {
     if (designs && !urlApplied) {
-      setSelectedIds((ids) => ids.filter((id) => designs.some((d) => d.id === id)).slice(0, MAX_SELECTED));
+      setSelectedIds((ids) =>
+        ids.filter((id) => designs.some((d) => d.id === id)).slice(0, MAX_SELECTED),
+      );
       setUrlApplied(true);
     }
   }, [designs, urlApplied]);
@@ -133,11 +137,17 @@ export function Compare() {
           getSimulation(latest.id).then(
             (full) => setRuns((r) => ({ ...r, [id]: { status: 'done', full } })),
             (err: unknown) =>
-              setRuns((r) => ({ ...r, [id]: { status: 'error', message: errorMessage(err, 'Could not load this run.') } })),
+              setRuns((r) => ({
+                ...r,
+                [id]: { status: 'error', message: errorMessage(err, 'Could not load this run.') },
+              })),
           );
         },
         (err: unknown) =>
-          setRuns((r) => ({ ...r, [id]: { status: 'error', message: errorMessage(err, 'Could not load this run.') } })),
+          setRuns((r) => ({
+            ...r,
+            [id]: { status: 'error', message: errorMessage(err, 'Could not load this run.') },
+          })),
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,7 +181,10 @@ export function Compare() {
   const noRunIds = selectedIds.filter((id) => runs[id]?.status === 'none');
   const errorEntries = selectedIds
     .map((id) => ({ id, run: runs[id] }))
-    .filter((e): e is { id: string; run: Extract<RunState, { status: 'error' }> } => e.run?.status === 'error');
+    .filter(
+      (e): e is { id: string; run: Extract<RunState, { status: 'error' }> } =>
+        e.run?.status === 'error',
+    );
   const stillLoading = selectedIds.some((id) => !runs[id] || runs[id]!.status === 'loading');
 
   const readyDesigns: CompareDesign[] = readyIds.map((id) => ({
@@ -190,8 +203,8 @@ export function Compare() {
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <h1 className="text-xl font-semibold">Compare</h1>
       <p className="mt-2 max-w-md text-sm text-ink-muted">
-        Pick 2–4 saved designs to overlay their indoor temperature curves and compare KPIs, each against the
-        first one you pick.
+        Pick 2–4 saved designs to overlay their indoor temperature curves and compare KPIs, each
+        against the first one you pick.
       </p>
 
       {designs.length === 0 ? (
@@ -204,9 +217,15 @@ export function Compare() {
       ) : (
         <>
           <div className="mt-8">
-            <DesignPicker designs={designs} options={options} selectedIds={selectedIds} onToggle={toggle} />
+            <DesignPicker
+              designs={designs}
+              options={options}
+              selectedIds={selectedIds}
+              onToggle={toggle}
+            />
             <p className="mt-2 text-xs text-ink-muted">
-              {selectedIds.length}/{MAX_SELECTED} selected{selectedIds.length < MIN_SELECTED ? ' — pick at least 2' : ''}.
+              {selectedIds.length}/{MAX_SELECTED} selected
+              {selectedIds.length < MIN_SELECTED ? ' — pick at least 2' : ''}.
             </p>
           </div>
 
@@ -266,9 +285,13 @@ export function Compare() {
                             {row.cells.map((cell, i) => (
                               <td key={i} className="py-2 pr-4 font-mono text-sm text-ink">
                                 {cell.value}
-                                {row.unit ? <span className="ml-1 text-xs text-ink-muted">{row.unit}</span> : null}
+                                {row.unit ? (
+                                  <span className="ml-1 text-xs text-ink-muted">{row.unit}</span>
+                                ) : null}
                                 {cell.delta ? (
-                                  <span className="ml-2 text-xs text-ink-muted">({cell.delta})</span>
+                                  <span className="ml-2 text-xs text-ink-muted">
+                                    ({cell.delta})
+                                  </span>
                                 ) : null}
                               </td>
                             ))}
@@ -279,7 +302,9 @@ export function Compare() {
                   </section>
                 </>
               ) : !stillLoading && readyDesigns.length < MIN_SELECTED ? (
-                <p className="text-sm text-ink-muted">Save a run for at least 2 of the selected designs to compare.</p>
+                <p className="text-sm text-ink-muted">
+                  Save a run for at least 2 of the selected designs to compare.
+                </p>
               ) : null}
             </div>
           ) : null}

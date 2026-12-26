@@ -10,7 +10,13 @@ export function OrientationSection({ options }: { options: Options }) {
 
   return (
     <Section title="Orientation">
-      <OrientationDial value={azimuthDeg} onChange={setAzimuthDeg} min={range.min} max={range.max} step={range.step ?? 1} />
+      <OrientationDial
+        value={azimuthDeg}
+        onChange={setAzimuthDeg}
+        min={range.min}
+        max={range.max}
+        step={range.step ?? 1}
+      />
     </Section>
   );
 }

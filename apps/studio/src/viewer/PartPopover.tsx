@@ -13,7 +13,12 @@ import type { PartId } from '../design/selection';
 import { useShelterDesign } from '../design/store';
 import { azimuthDirection, type Orientation, type SceneGeometry } from './geometry';
 
-const ORIENTATION_NAME: Record<Orientation, string> = { S: 'South', E: 'East', W: 'West', N: 'North' };
+const ORIENTATION_NAME: Record<Orientation, string> = {
+  S: 'South',
+  E: 'East',
+  W: 'West',
+  N: 'North',
+};
 
 function orientationOf(part: PartId): Orientation {
   return part.split(':')[1] as Orientation;
@@ -40,7 +45,9 @@ export function anchorPosition(geometry: SceneGeometry, part: PartId): [number, 
   const midHeight = geometry.heightM / 2;
 
   if (geometry.shape === 'dome') {
-    const facet = geometry.domeFacets.find((f) => f.kind === 'wall' && f.orientation === orientation);
+    const facet = geometry.domeFacets.find(
+      (f) => f.kind === 'wall' && f.orientation === orientation,
+    );
     if (!facet) return [0, geometry.buildingHeightM / 2, 0];
     let radius = (facet.radiusLow + facet.radiusHigh) / 2;
     let height = (facet.heightLow + facet.heightHigh) / 2;
@@ -50,7 +57,10 @@ export function anchorPosition(geometry: SceneGeometry, part: PartId): [number, 
     // instead of straddling it (Q2.md finding #2: the popover covered the
     // part it edits).
     if (isWindow && facet.window) {
-      const slantHeight = Math.hypot(facet.radiusHigh - facet.radiusLow, facet.heightHigh - facet.heightLow);
+      const slantHeight = Math.hypot(
+        facet.radiusHigh - facet.radiusLow,
+        facet.heightHigh - facet.heightLow,
+      );
       const topFrac = Math.min(1, (facet.window.sill + facet.window.height) / slantHeight);
       height = facet.heightLow + topFrac * (facet.heightHigh - facet.heightLow);
       radius = facet.radiusLow + topFrac * (facet.radiusHigh - facet.radiusLow);
@@ -114,7 +124,8 @@ export function PartPopover({
     onChange: (construction: SurfaceConstruction) => void,
   ) {
     const materialId = construction?.materialId ?? options.materials[0]?.id ?? 'unknown';
-    const value = construction?.thicknessM ?? options.materials[0]?.defaultThicknessM ?? thicknessRange.min;
+    const value =
+      construction?.thicknessM ?? options.materials[0]?.defaultThicknessM ?? thicknessRange.min;
     return (
       <NumberInput
         label={label}

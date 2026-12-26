@@ -21,7 +21,10 @@ export function sampleAtHour(result: ResultJson, hour: number): HourSample | nul
 
   if (hi <= 0) {
     const i = hi === 0 ? 0 : time.length - 1;
-    return { indoorC: kToC(temperatures.indoorAir[i] ?? 0), outdoorC: kToC(temperatures.ambient[i] ?? 0) };
+    return {
+      indoorC: kToC(temperatures.indoorAir[i] ?? 0),
+      outdoorC: kToC(temperatures.ambient[i] ?? 0),
+    };
   }
 
   const lo = hi - 1;

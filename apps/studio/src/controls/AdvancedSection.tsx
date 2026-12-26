@@ -12,7 +12,11 @@ export function AdvancedSection({ options }: { options: Options }) {
 
   return (
     <Section title="Advanced" defaultOpen={false}>
-      <FieldRow label="Occupancy" htmlFor={fieldId} {...(occupancy?.blurb ? { hint: occupancy.blurb } : {})}>
+      <FieldRow
+        label="Occupancy"
+        htmlFor={fieldId}
+        {...(occupancy?.blurb ? { hint: occupancy.blurb } : {})}
+      >
         <Select
           id={fieldId}
           value={occupancyPresetId}

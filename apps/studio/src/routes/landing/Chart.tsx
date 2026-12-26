@@ -23,7 +23,9 @@ export function Chart({
         <h2 className="text-xs tracking-widest text-ink-muted uppercase">A full day, in ~65 ms</h2>
         <p className="mt-3 max-w-md text-sm text-ink-muted">
           A live run of the default shelter —{' '}
-          {options.presets.find((p) => p.id === options.defaults.presetId)?.name ?? options.defaults.presetId}.
+          {options.presets.find((p) => p.id === options.defaults.presetId)?.name ??
+            options.defaults.presetId}
+          .
         </p>
         <div className="mt-8">
           <Suspense fallback={null}>

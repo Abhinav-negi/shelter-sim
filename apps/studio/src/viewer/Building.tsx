@@ -10,7 +10,16 @@
 
 import { Edges, Line } from '@react-three/drei';
 import { useEffect, useMemo } from 'react';
-import { type BufferGeometry, DoubleSide, ExtrudeGeometry, Matrix4, Path, Quaternion, Shape, Vector3 } from 'three';
+import {
+  type BufferGeometry,
+  DoubleSide,
+  ExtrudeGeometry,
+  Matrix4,
+  Path,
+  Quaternion,
+  Shape,
+  Vector3,
+} from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { PartId } from '../design/selection';
 import {
@@ -111,10 +120,22 @@ type Segment = [Point, Point];
 
 function outlineSegments(facadeWidth: number, heightM: number, win: WindowRect | null): Segment[] {
   const rect = (u0: number, u1: number, v0: number, v1: number): Segment[] => [
-    [[u0, v0], [u1, v0]],
-    [[u1, v0], [u1, v1]],
-    [[u1, v1], [u0, v1]],
-    [[u0, v1], [u0, v0]],
+    [
+      [u0, v0],
+      [u1, v0],
+    ],
+    [
+      [u1, v0],
+      [u1, v1],
+    ],
+    [
+      [u1, v1],
+      [u0, v1],
+    ],
+    [
+      [u0, v1],
+      [u0, v0],
+    ],
   ];
   const half = facadeWidth / 2;
   const segments = rect(-half, half, 0, heightM);
@@ -154,7 +175,9 @@ function WallOutline({
     return segments.flatMap(([[u0, v0], [u1, v1]]) => [toWorld(u0, v0), toWorld(u1, v1)]);
   }, [segments, runAxis, outerFace]);
 
-  return <Line segments points={points} color={EDGE_COLOR} transparent opacity={0.4} lineWidth={1} />;
+  return (
+    <Line segments points={points} color={EDGE_COLOR} transparent opacity={0.4} lineWidth={1} />
+  );
 }
 
 /** Shifts an `ExtrudeGeometry`'s two thickness-direction end faces (the
@@ -198,7 +221,10 @@ function mitreWallEnds(
   const EPS = 1e-4; // far below any real dimension; just tight enough to hit exactly the u=±half vertices
   const tanMitre = Math.tan(mitreAngleDeg * DEG2RAD);
   const getU = runAxis === 'x' ? (i: number) => pos.getX(i) : (i: number) => pos.getZ(i);
-  const setU = runAxis === 'x' ? (i: number, v: number) => pos.setX(i, v) : (i: number, v: number) => pos.setZ(i, v);
+  const setU =
+    runAxis === 'x'
+      ? (i: number, v: number) => pos.setX(i, v)
+      : (i: number, v: number) => pos.setZ(i, v);
   const getDepthCoord = runAxis === 'x' ? (i: number) => pos.getZ(i) : (i: number) => pos.getX(i);
   for (let i = 0; i < pos.count; i++) {
     const u = getU(i);
@@ -260,7 +286,12 @@ export function buildWallGeometry(geometry: SceneGeometry, wall: WallGeometry): 
  *  visible — see `RingWallsSolid`/`DomeFacetsSolid` below for the cylinder/
  *  dome cases, where facets ARE merged, just grouped by orientation instead
  *  of all together, to keep the same one-mesh-per-selectable-part shape. */
-function WallSolid({ geometry, wall, interactive, accent }: { geometry: SceneGeometry; wall: WallGeometry } & BuildingInteractionProps) {
+function WallSolid({
+  geometry,
+  wall,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry; wall: WallGeometry } & BuildingInteractionProps) {
   const solid = useMemo(() => buildWallGeometry(geometry, wall), [geometry, wall]);
   useEffect(() => () => solid.dispose(), [solid]);
   const partId: PartId = `wall:${wall.orientation}`;
@@ -274,13 +305,21 @@ function WallSolid({ geometry, wall, interactive, accent }: { geometry: SceneGeo
   );
 }
 
-function Wall({ geometry, wall, interactive, accent }: { geometry: SceneGeometry; wall: WallGeometry } & BuildingInteractionProps) {
+function Wall({
+  geometry,
+  wall,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry; wall: WallGeometry } & BuildingInteractionProps) {
   const { runAxis, sign } = WALL_SIDE[wall.orientation];
   const depthHalfExtent = runAxis === 'x' ? geometry.widthM / 2 : geometry.lengthM / 2;
   const outerFace = sign * depthHalfExtent;
   const centerDepth = outerFace - (sign * geometry.wallThicknessM) / 2;
   const windowPartId: PartId = `window:${wall.orientation}`;
-  const { isHovered, isSelected, handlers } = usePartInteraction(windowPartId, interactive && !!wall.window);
+  const { isHovered, isSelected, handlers } = usePartInteraction(
+    windowPartId,
+    interactive && !!wall.window,
+  );
   const glassColor = useTintedColor(GLASS_COLOR, accent, isSelected, isHovered);
 
   return (
@@ -298,8 +337,16 @@ function Wall({ geometry, wall, interactive, accent }: { geometry: SceneGeometry
           <boxGeometry
             args={
               runAxis === 'x'
-                ? [wall.window.width, wall.window.height, Math.max(0.02, geometry.wallThicknessM * 0.3)]
-                : [Math.max(0.02, geometry.wallThicknessM * 0.3), wall.window.height, wall.window.width]
+                ? [
+                    wall.window.width,
+                    wall.window.height,
+                    Math.max(0.02, geometry.wallThicknessM * 0.3),
+                  ]
+                : [
+                    Math.max(0.02, geometry.wallThicknessM * 0.3),
+                    wall.window.height,
+                    wall.window.width,
+                  ]
             }
           />
           <meshPhysicalMaterial
@@ -345,7 +392,11 @@ function IntermediateSlab({ geometry, radiusM }: { geometry: SceneGeometry; radi
  *  and inserts the intermediate slab between them; the roof moves up to
  *  `buildingHeightM` (`heightM*storeys`, same value as `heightM` at
  *  storeys:1). */
-function BoxBuilding({ geometry, interactive, accent }: { geometry: SceneGeometry } & BuildingInteractionProps) {
+function BoxBuilding({
+  geometry,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry } & BuildingInteractionProps) {
   const roof = usePartInteraction('roof', interactive);
   const roofColor = useTintedColor(ROOF_COLOR, accent, roof.isSelected, roof.isHovered);
   const floor = usePartInteraction('floor', interactive);
@@ -356,10 +407,22 @@ function BoxBuilding({ geometry, interactive, accent }: { geometry: SceneGeometr
       {Array.from({ length: geometry.storeys }, (_, storey) => (
         <group key={storey} position={[0, storey * geometry.heightM, 0]}>
           {geometry.walls.map((wall) => (
-            <WallSolid key={wall.orientation} geometry={geometry} wall={wall} interactive={interactive} accent={accent} />
+            <WallSolid
+              key={wall.orientation}
+              geometry={geometry}
+              wall={wall}
+              interactive={interactive}
+              accent={accent}
+            />
           ))}
           {geometry.walls.map((wall) => (
-            <Wall key={wall.orientation} geometry={geometry} wall={wall} interactive={interactive} accent={accent} />
+            <Wall
+              key={wall.orientation}
+              geometry={geometry}
+              wall={wall}
+              interactive={interactive}
+              accent={accent}
+            />
           ))}
         </group>
       ))}
@@ -420,7 +483,9 @@ export function buildRingWallGeometry(geometry: SceneGeometry, wall: WallGeometr
  *  facets map to their quadrant's wall:<o>"), so each orientation needs to
  *  stay its own mesh to carry its own `wall:<o>` pointer handlers, while
  *  facets sharing an orientation still merge into one draw call. */
-function mergeByOrientation(parts: Array<{ orientation: Orientation; geom: BufferGeometry }>): Array<{
+function mergeByOrientation(
+  parts: Array<{ orientation: Orientation; geom: BufferGeometry }>,
+): Array<{
   orientation: Orientation;
   geometry: BufferGeometry;
 }> {
@@ -439,11 +504,18 @@ function mergeByOrientation(parts: Array<{ orientation: Orientation; geom: Buffe
   });
 }
 
-function RingWallsSolid({ geometry, interactive, accent }: { geometry: SceneGeometry } & BuildingInteractionProps) {
+function RingWallsSolid({
+  geometry,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry } & BuildingInteractionProps) {
   const groups = useMemo(
     () =>
       mergeByOrientation(
-        geometry.walls.map((wall) => ({ orientation: wall.orientation, geom: buildRingWallGeometry(geometry, wall) })),
+        geometry.walls.map((wall) => ({
+          orientation: wall.orientation,
+          geom: buildRingWallGeometry(geometry, wall),
+        })),
       ),
     [geometry],
   );
@@ -453,7 +525,13 @@ function RingWallsSolid({ geometry, interactive, accent }: { geometry: SceneGeom
   return (
     <>
       {groups.map((group) => (
-        <WallOrientationMesh key={group.orientation} orientation={group.orientation} geometry={group.geometry} interactive={interactive} accent={accent} />
+        <WallOrientationMesh
+          key={group.orientation}
+          orientation={group.orientation}
+          geometry={group.geometry}
+          interactive={interactive}
+          accent={accent}
+        />
       ))}
     </>
   );
@@ -470,12 +548,24 @@ function WallOrientationMesh({
   interactive,
   accent,
   doubleSided,
-}: { orientation: Orientation; geometry: BufferGeometry; doubleSided?: boolean } & BuildingInteractionProps) {
-  const { isHovered, isSelected, handlers } = usePartInteraction(`wall:${orientation}`, interactive);
+}: {
+  orientation: Orientation;
+  geometry: BufferGeometry;
+  doubleSided?: boolean;
+} & BuildingInteractionProps) {
+  const { isHovered, isSelected, handlers } = usePartInteraction(
+    `wall:${orientation}`,
+    interactive,
+  );
   const color = useTintedColor(WALL_COLOR, accent, isSelected, isHovered);
   return (
     <mesh geometry={geometry} castShadow receiveShadow {...handlers}>
-      <meshStandardMaterial color={color} roughness={0.92} metalness={0} {...(doubleSided ? { side: DoubleSide } : {})} />
+      <meshStandardMaterial
+        color={color}
+        roughness={0.92}
+        metalness={0}
+        {...(doubleSided ? { side: DoubleSide } : {})}
+      />
     </mesh>
   );
 }
@@ -484,7 +574,12 @@ function WallOrientationMesh({
  *  positioned/rotated to that facet's azimuth (mid-thickness radius) — so
  *  the outline/window's own local coordinates are exactly the box's own
  *  (u,v) wall-local frame, just like `WallOutline`/`Wall`'s box case. */
-function RingWall({ geometry, wall, interactive, accent }: { geometry: SceneGeometry; wall: WallGeometry } & BuildingInteractionProps) {
+function RingWall({
+  geometry,
+  wall,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry; wall: WallGeometry } & BuildingInteractionProps) {
   const azimuthDeg = wall.azimuthDeg ?? 0;
   const r = geometry.lengthM / 2;
   const depth = geometry.wallThicknessM;
@@ -492,7 +587,10 @@ function RingWall({ geometry, wall, interactive, accent }: { geometry: SceneGeom
   const dir = azimuthDirection(azimuthDeg);
   const azimuthRad = -azimuthDeg * DEG2RAD;
   const windowPartId: PartId = `window:${wall.orientation}`;
-  const { isHovered, isSelected, handlers } = usePartInteraction(windowPartId, interactive && !!wall.window);
+  const { isHovered, isSelected, handlers } = usePartInteraction(
+    windowPartId,
+    interactive && !!wall.window,
+  );
   const glassColor = useTintedColor(GLASS_COLOR, accent, isSelected, isHovered);
 
   const outlinePoints = useMemo(() => {
@@ -506,10 +604,19 @@ function RingWall({ geometry, wall, interactive, accent }: { geometry: SceneGeom
 
   return (
     <group position={[dir.x * centerRadius, 0, dir.z * centerRadius]} rotation={[0, azimuthRad, 0]}>
-      <Line segments points={outlinePoints} color={EDGE_COLOR} transparent opacity={0.4} lineWidth={1} />
+      <Line
+        segments
+        points={outlinePoints}
+        color={EDGE_COLOR}
+        transparent
+        opacity={0.4}
+        lineWidth={1}
+      />
       {wall.window && (
         <mesh position={[0, wall.window.sill + wall.window.height / 2, 0]} {...handlers}>
-          <boxGeometry args={[wall.window.width, wall.window.height, Math.max(0.02, depth * 0.3)]} />
+          <boxGeometry
+            args={[wall.window.width, wall.window.height, Math.max(0.02, depth * 0.3)]}
+          />
           <meshPhysicalMaterial
             color={glassColor}
             transparent
@@ -528,7 +635,11 @@ function RingWall({ geometry, wall, interactive, accent }: { geometry: SceneGeom
  *  the intermediate slab), with circular floor/roof/slab primitives
  *  (three.js's built-in `cylinderGeometry`, `radialSegments=12` to match
  *  the facet count — no CSG needed for a flat-topped drum). */
-function CylinderBuilding({ geometry, interactive, accent }: { geometry: SceneGeometry } & BuildingInteractionProps) {
+function CylinderBuilding({
+  geometry,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry } & BuildingInteractionProps) {
   const r = geometry.lengthM / 2;
   const roof = usePartInteraction('roof', interactive);
   const roofColor = useTintedColor(ROOF_COLOR, accent, roof.isSelected, roof.isHovered);
@@ -541,7 +652,13 @@ function CylinderBuilding({ geometry, interactive, accent }: { geometry: SceneGe
         <group key={storey} position={[0, storey * geometry.heightM, 0]}>
           <RingWallsSolid geometry={geometry} interactive={interactive} accent={accent} />
           {geometry.walls.map((wall) => (
-            <RingWall key={wall.azimuthDeg} geometry={geometry} wall={wall} interactive={interactive} accent={accent} />
+            <RingWall
+              key={wall.azimuthDeg}
+              geometry={geometry}
+              wall={wall}
+              interactive={interactive}
+              accent={accent}
+            />
           ))}
         </group>
       ))}
@@ -595,16 +712,35 @@ interface DomeFacetFrame {
 }
 
 function domeFacetFrame(facet: DomeFacet): DomeFacetFrame {
-  const bottomLeft = ringPoint(facet.azimuthDeg - DOME_HALF_ANGLE_DEG, facet.radiusLow, facet.heightLow);
-  const bottomRight = ringPoint(facet.azimuthDeg + DOME_HALF_ANGLE_DEG, facet.radiusLow, facet.heightLow);
-  const topLeft = ringPoint(facet.azimuthDeg - DOME_HALF_ANGLE_DEG, facet.radiusHigh, facet.heightHigh);
-  const topRight = ringPoint(facet.azimuthDeg + DOME_HALF_ANGLE_DEG, facet.radiusHigh, facet.heightHigh);
+  const bottomLeft = ringPoint(
+    facet.azimuthDeg - DOME_HALF_ANGLE_DEG,
+    facet.radiusLow,
+    facet.heightLow,
+  );
+  const bottomRight = ringPoint(
+    facet.azimuthDeg + DOME_HALF_ANGLE_DEG,
+    facet.radiusLow,
+    facet.heightLow,
+  );
+  const topLeft = ringPoint(
+    facet.azimuthDeg - DOME_HALF_ANGLE_DEG,
+    facet.radiusHigh,
+    facet.heightHigh,
+  );
+  const topRight = ringPoint(
+    facet.azimuthDeg + DOME_HALF_ANGLE_DEG,
+    facet.radiusHigh,
+    facet.heightHigh,
+  );
   const bottomMid = bottomLeft.clone().add(bottomRight).multiplyScalar(0.5);
   const topMid = topLeft.clone().add(topRight).multiplyScalar(0.5);
 
   const right = bottomRight.clone().sub(bottomLeft).normalize();
   const upRaw = topMid.clone().sub(bottomMid);
-  const up = upRaw.clone().sub(right.clone().multiplyScalar(right.dot(upRaw))).normalize();
+  const up = upRaw
+    .clone()
+    .sub(right.clone().multiplyScalar(right.dot(upRaw)))
+    .normalize();
   const normal = right.clone().cross(up).normalize();
   const outward = new Vector3(bottomMid.x, 0, bottomMid.z).normalize();
   if (normal.dot(outward) < 0) normal.negate();
@@ -620,7 +756,12 @@ function domeFacetFrame(facet: DomeFacet): DomeFacetFrame {
 /** Like `wallShape` but tapered (bottom/top half-widths can differ) — the
  *  band-2 roof cap's `halfTop` is ~0 (the dome's apex), degenerating this
  *  to a triangle, which just works. */
-function domeFacetShape(halfBottom: number, halfTop: number, slantHeight: number, win: WindowRect | null): Shape {
+function domeFacetShape(
+  halfBottom: number,
+  halfTop: number,
+  slantHeight: number,
+  win: WindowRect | null,
+): Shape {
   const hb = Math.max(1e-4, halfBottom);
   const ht = Math.max(1e-4, halfTop);
   const shape = new Shape();
@@ -647,7 +788,11 @@ function domeFacetShape(halfBottom: number, halfTop: number, slantHeight: number
 function buildDomeFacetGeometry(facet: DomeFacet, thicknessM: number): BufferGeometry {
   const { basis, halfBottom, halfTop, slantHeight } = domeFacetFrame(facet);
   const shape = domeFacetShape(halfBottom, halfTop, slantHeight, facet.window);
-  const geom = new ExtrudeGeometry(shape, { depth: thicknessM, bevelEnabled: false, curveSegments: 1 });
+  const geom = new ExtrudeGeometry(shape, {
+    depth: thicknessM,
+    bevelEnabled: false,
+    curveSegments: 1,
+  });
   geom.translate(0, 0, -thicknessM); // exterior face (z=0) -> the true ring points; interior insets inward
   geom.computeVertexNormals();
   geom.applyMatrix4(basis);
@@ -659,10 +804,20 @@ function buildDomeFacetGeometry(facet: DomeFacet, thicknessM: number): BufferGeo
  *  roof (kind='roof', band 2, the cap): every sector maps to the single
  *  `roof` part (G3 review note: "dome roof bands -> roof") regardless of
  *  orientation, so it stays ONE merged mesh, just with pointer handlers. */
-function DomeWallFacetsSolid({ geometry, thicknessM, interactive, accent }: { geometry: SceneGeometry; thicknessM: number } & BuildingInteractionProps) {
+function DomeWallFacetsSolid({
+  geometry,
+  thicknessM,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry; thicknessM: number } & BuildingInteractionProps) {
   const groups = useMemo(() => {
     const facets = geometry.domeFacets.filter((f) => f.kind === 'wall');
-    return mergeByOrientation(facets.map((f) => ({ orientation: f.orientation, geom: buildDomeFacetGeometry(f, thicknessM) })));
+    return mergeByOrientation(
+      facets.map((f) => ({
+        orientation: f.orientation,
+        geom: buildDomeFacetGeometry(f, thicknessM),
+      })),
+    );
   }, [geometry, thicknessM]);
 
   useEffect(() => () => groups.forEach((g) => g.geometry.dispose()), [groups]);
@@ -683,7 +838,12 @@ function DomeWallFacetsSolid({ geometry, thicknessM, interactive, accent }: { ge
   );
 }
 
-function DomeRoofFacetsSolid({ geometry, thicknessM, interactive, accent }: { geometry: SceneGeometry; thicknessM: number } & BuildingInteractionProps) {
+function DomeRoofFacetsSolid({
+  geometry,
+  thicknessM,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry; thicknessM: number } & BuildingInteractionProps) {
   const merged = useMemo(() => {
     const facets = geometry.domeFacets.filter((f) => f.kind === 'roof');
     const parts = facets.map((f) => buildDomeFacetGeometry(f, thicknessM));
@@ -709,42 +869,80 @@ function DomeRoofFacetsSolid({ geometry, thicknessM, interactive, accent }: { ge
 /** A dome band's window, oriented flush with its tilted facet — same basis
  *  as the facet's own solid, so a plain `boxGeometry` just needs that
  *  basis's rotation (as a quaternion) and a mid-thickness position. */
-function DomeWindow({ facet, wallThicknessM, interactive, accent }: { facet: DomeFacet; wallThicknessM: number } & BuildingInteractionProps) {
+function DomeWindow({
+  facet,
+  wallThicknessM,
+  interactive,
+  accent,
+}: { facet: DomeFacet; wallThicknessM: number } & BuildingInteractionProps) {
   const frame = useMemo(() => domeFacetFrame(facet), [facet]);
   const quaternion = useMemo(() => new Quaternion().setFromRotationMatrix(frame.basis), [frame]);
   const win = facet.window;
   const position = useMemo(
-    () => (win ? new Vector3(0, win.sill + win.height / 2, -wallThicknessM / 2).applyMatrix4(frame.basis) : null),
+    () =>
+      win
+        ? new Vector3(0, win.sill + win.height / 2, -wallThicknessM / 2).applyMatrix4(frame.basis)
+        : null,
     [frame, win, wallThicknessM],
   );
   const windowPartId: PartId = `window:${facet.orientation}`;
-  const { isHovered, isSelected, handlers } = usePartInteraction(windowPartId, interactive && !!win);
+  const { isHovered, isSelected, handlers } = usePartInteraction(
+    windowPartId,
+    interactive && !!win,
+  );
   const glassColor = useTintedColor(GLASS_COLOR, accent, isSelected, isHovered);
 
   if (!win || !position) return null;
   return (
     <mesh position={position} quaternion={quaternion} {...handlers}>
       <boxGeometry args={[win.width, win.height, Math.max(0.02, wallThicknessM * 0.3)]} />
-      <meshPhysicalMaterial color={glassColor} transparent opacity={0.35} roughness={0.05} metalness={0} reflectivity={0.4} />
+      <meshPhysicalMaterial
+        color={glassColor}
+        transparent
+        opacity={0.35}
+        roughness={0.05}
+        metalness={0}
+        reflectivity={0.4}
+      />
     </mesh>
   );
 }
 
 /** Dome is always 1 storey (API.md §3: "dome ⇒ storeys must be 1") — no
  *  stacking, no intermediate slab. */
-function DomeBuilding({ geometry, interactive, accent }: { geometry: SceneGeometry } & BuildingInteractionProps) {
+function DomeBuilding({
+  geometry,
+  interactive,
+  accent,
+}: { geometry: SceneGeometry } & BuildingInteractionProps) {
   const r = geometry.lengthM / 2;
   const floor = usePartInteraction('floor', interactive);
   const floorColor = useTintedColor(FLOOR_COLOR, accent, floor.isSelected, floor.isHovered);
 
   return (
     <group>
-      <DomeWallFacetsSolid geometry={geometry} thicknessM={geometry.wallThicknessM} interactive={interactive} accent={accent} />
-      <DomeRoofFacetsSolid geometry={geometry} thicknessM={geometry.roofThicknessM} interactive={interactive} accent={accent} />
+      <DomeWallFacetsSolid
+        geometry={geometry}
+        thicknessM={geometry.wallThicknessM}
+        interactive={interactive}
+        accent={accent}
+      />
+      <DomeRoofFacetsSolid
+        geometry={geometry}
+        thicknessM={geometry.roofThicknessM}
+        interactive={interactive}
+        accent={accent}
+      />
       {geometry.domeFacets
         .filter((f) => f.kind === 'wall')
         .map((f) => (
-          <DomeWindow key={f.id} facet={f} wallThicknessM={geometry.wallThicknessM} interactive={interactive} accent={accent} />
+          <DomeWindow
+            key={f.id}
+            facet={f}
+            wallThicknessM={geometry.wallThicknessM}
+            interactive={interactive}
+            accent={accent}
+          />
         ))}
 
       <mesh position={[0, -geometry.floorThicknessM / 2, 0]} receiveShadow {...floor.handlers}>
@@ -761,8 +959,14 @@ export interface BuildingProps extends Partial<BuildingInteractionProps> {
 
 const DEFAULT_ACCENT = '#26597e'; // useThemeColors.ts's own light-mode FALLBACK.accent
 
-export function Building({ geometry, interactive = false, accent = DEFAULT_ACCENT }: BuildingProps) {
-  if (geometry.shape === 'dome') return <DomeBuilding geometry={geometry} interactive={interactive} accent={accent} />;
-  if (geometry.shape === 'cylinder') return <CylinderBuilding geometry={geometry} interactive={interactive} accent={accent} />;
+export function Building({
+  geometry,
+  interactive = false,
+  accent = DEFAULT_ACCENT,
+}: BuildingProps) {
+  if (geometry.shape === 'dome')
+    return <DomeBuilding geometry={geometry} interactive={interactive} accent={accent} />;
+  if (geometry.shape === 'cylinder')
+    return <CylinderBuilding geometry={geometry} interactive={interactive} accent={accent} />;
   return <BoxBuilding geometry={geometry} interactive={interactive} accent={accent} />;
 }

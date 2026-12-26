@@ -39,4 +39,5 @@ export type SimulationDoc = Omit<
 };
 
 export const Simulation: Model<SimulationDoc> =
-  (models['Simulation'] as Model<SimulationDoc>) ?? model<SimulationDoc>('Simulation', simulationSchema);
+  (models['Simulation'] as Model<SimulationDoc>) ??
+  model<SimulationDoc>('Simulation', simulationSchema);

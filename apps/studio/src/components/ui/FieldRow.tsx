@@ -26,7 +26,15 @@ export interface FieldRowProps {
 const FLASH_MS = 1200;
 
 /** Label + control + optional hint/error. The one layout wrapper every control group uses. */
-export function FieldRow({ label, htmlFor, hint, error, children, part, highlighted }: FieldRowProps) {
+export function FieldRow({
+  label,
+  htmlFor,
+  hint,
+  error,
+  children,
+  part,
+  highlighted,
+}: FieldRowProps) {
   const selectedPart = useSelection((s) => s.selectedPart);
   const setHoveredPart = useSelection((s) => s.setHoveredPart);
   const isSelectedMatch = part !== undefined && part === selectedPart;

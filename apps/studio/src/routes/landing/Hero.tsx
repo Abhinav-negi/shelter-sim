@@ -24,7 +24,8 @@ const SM_BREAKPOINT_PX = 640;
 
 const ctaClass =
   'inline-flex items-center justify-center rounded-sm bg-accent px-5 py-2.5 text-base font-medium text-accent-fg transition-colors hover:bg-accent-hover';
-const secondaryClass = 'inline-flex items-center justify-center text-base text-ink-muted transition-colors hover:text-ink';
+const secondaryClass =
+  'inline-flex items-center justify-center text-base text-ink-muted transition-colors hover:text-ink';
 
 export function Hero({
   options,
@@ -73,9 +74,15 @@ export function Hero({
 
       <div className="relative z-10 flex flex-col justify-end gap-6 px-4 pt-6 pb-8 sm:absolute sm:inset-0 sm:h-full sm:px-10 sm:pt-0 sm:pb-14">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs tracking-widest text-ink-muted uppercase">ShelterSim Studio</p>
-          <h1 className="mt-3 text-4xl leading-[1.05] font-semibold sm:text-6xl">Design for the cold.</h1>
-          <p className="mt-4 max-w-md text-lg text-ink-muted">Simulate your shelter before you build it.</p>
+          <p className="font-mono text-xs tracking-widest text-ink-muted uppercase">
+            ShelterSim Studio
+          </p>
+          <h1 className="mt-3 text-4xl leading-[1.05] font-semibold sm:text-6xl">
+            Design for the cold.
+          </h1>
+          <p className="mt-4 max-w-md text-lg text-ink-muted">
+            Simulate your shelter before you build it.
+          </p>
           <div className="mt-7 flex flex-wrap items-center gap-6">
             <Link to="/register" className={ctaClass}>
               Design a shelter →
@@ -88,7 +95,9 @@ export function Hero({
 
         {sample && (
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-hairline pt-4 font-mono text-sm">
-            <span className="text-ink-muted">At {String(Math.round(hour) % 24).padStart(2, '0')}:00 —</span>
+            <span className="text-ink-muted">
+              At {String(Math.round(hour) % 24).padStart(2, '0')}:00 —
+            </span>
             <span>
               Indoor <span className="text-ink">{sample.indoorC.toFixed(1)}°C</span>
             </span>

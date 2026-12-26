@@ -40,7 +40,11 @@ export function GeometrySection({ options }: { options: Options }) {
 
   return (
     <Section title="Geometry">
-      <FieldRow label="Shelter type" htmlFor={presetFieldId} {...(preset?.description ? { hint: preset.description } : {})}>
+      <FieldRow
+        label="Shelter type"
+        htmlFor={presetFieldId}
+        {...(preset?.description ? { hint: preset.description } : {})}
+      >
         <Select
           id={presetFieldId}
           value={presetId}
@@ -55,7 +59,11 @@ export function GeometrySection({ options }: { options: Options }) {
 
       <FieldRow
         label="Storeys"
-        hint={isDome ? 'A dome is simulated as one storey only.' : 'Two storeys are simulated as one connected air volume.'}
+        hint={
+          isDome
+            ? 'A dome is simulated as one storey only.'
+            : 'Two storeys are simulated as one connected air volume.'
+        }
       >
         <Segmented
           aria-label="Storeys"
@@ -76,7 +84,15 @@ export function GeometrySection({ options }: { options: Options }) {
         unit="m"
       />
       {!isRing && (
-        <SliderField label="Width" value={widthM} onChange={setWidthM} min={widthR.min} max={widthR.max} step={widthR.step ?? 0.5} unit="m" />
+        <SliderField
+          label="Width"
+          value={widthM}
+          onChange={setWidthM}
+          min={widthR.min}
+          max={widthR.max}
+          step={widthR.step ?? 0.5}
+          unit="m"
+        />
       )}
       {!isDome && (
         <SliderField

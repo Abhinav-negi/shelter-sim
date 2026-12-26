@@ -62,23 +62,42 @@ function DesignRow({
           {summary.name}
         </Link>
         <p className="mt-0.5 text-xs text-ink-muted">
-          {locationLabel(summary, options)} · updated {new Date(summary.updatedAt).toLocaleDateString()}
+          {locationLabel(summary, options)} · updated{' '}
+          {new Date(summary.updatedAt).toLocaleDateString()}
         </p>
       </div>
       <div className="shrink-0 text-right font-mono text-xs text-ink-muted">
-        {dawnTempC === undefined ? '…' : dawnTempC === null ? 'Not run yet' : `${dawnTempC}°C at dawn`}
+        {dawnTempC === undefined
+          ? '…'
+          : dawnTempC === null
+            ? 'Not run yet'
+            : `${dawnTempC}°C at dawn`}
       </div>
       {summary.ansysStartedAt ? (
-        <AnsysTimer startedAt={summary.ansysStartedAt} onCancel={onCancelAnsys} cancelling={cancellingAnsys} />
+        <AnsysTimer
+          startedAt={summary.ansysStartedAt}
+          onCancel={onCancelAnsys}
+          cancelling={cancellingAnsys}
+        />
       ) : null}
       <div className="flex shrink-0 items-center gap-3">
         {confirming ? (
           <>
             <span className="text-xs text-ink-muted">Delete this design?</span>
-            <Button variant="secondary" onClick={onConfirmDelete} disabled={deleting} className="px-2 py-1 text-xs">
+            <Button
+              variant="secondary"
+              onClick={onConfirmDelete}
+              disabled={deleting}
+              className="px-2 py-1 text-xs"
+            >
               {deleting ? 'Deleting…' : 'Delete'}
             </Button>
-            <Button variant="ghost" onClick={onCancel} disabled={deleting} className="px-2 py-1 text-xs">
+            <Button
+              variant="ghost"
+              onClick={onCancel}
+              disabled={deleting}
+              className="px-2 py-1 text-xs"
+            >
               Cancel
             </Button>
           </>
@@ -131,7 +150,9 @@ export function Dashboard() {
             () => {
               if (cancelled) return;
               setRows((prev) =>
-                prev ? prev.map((r) => (r.summary.id === summary.id ? { ...r, dawnTempC: null } : r)) : prev,
+                prev
+                  ? prev.map((r) => (r.summary.id === summary.id ? { ...r, dawnTempC: null } : r))
+                  : prev,
               );
             },
           );
@@ -166,7 +187,11 @@ export function Dashboard() {
       const result = await cancelAnsys(id);
       setRows((prev) =>
         prev
-          ? prev.map((r) => (r.summary.id === id ? { ...r, summary: { ...r.summary, ansysStartedAt: result.ansysStartedAt } } : r))
+          ? prev.map((r) =>
+              r.summary.id === id
+                ? { ...r, summary: { ...r.summary, ansysStartedAt: result.ansysStartedAt } }
+                : r,
+            )
           : prev,
       );
     } catch {
@@ -181,7 +206,10 @@ export function Dashboard() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-semibold">Your shelters</h1>
         {rows && rows.length >= 2 ? (
-          <Link to="/app/compare" className="text-sm text-ink-muted transition-colors hover:text-ink">
+          <Link
+            to="/app/compare"
+            className="text-sm text-ink-muted transition-colors hover:text-ink"
+          >
             Compare
           </Link>
         ) : null}

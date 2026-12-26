@@ -37,7 +37,13 @@ import {
   TMY_LOCATIONS,
   tmyById,
 } from '@shelter/data';
-import type { DesignLocation, ShelterDesign, Shape, Storeys, SurfaceConstruction } from './types.js';
+import type {
+  DesignLocation,
+  ShelterDesign,
+  Shape,
+  Storeys,
+  SurfaceConstruction,
+} from './types.js';
 
 // ============================== CUSTOM LOCATION SEAM ==============================
 
@@ -446,7 +452,12 @@ export function cylinderGeometry(
 
   const surfaces: Surface[] = [];
   for (let k = 0; k < CYLINDER_SECTORS; k++) {
-    surfaces.push({ ...templates.wall, id: `wallC${k}`, area: wallAreaEach, azimuth: -150 + k * 30 });
+    surfaces.push({
+      ...templates.wall,
+      id: `wallC${k}`,
+      area: wallAreaEach,
+      azimuth: -150 + k * 30,
+    });
   }
   surfaces.push({ ...templates.roof, id: 'roof', area: floorArea });
   surfaces.push({ ...templates.floor, id: 'floor', area: floorArea });
@@ -699,7 +710,11 @@ export function assemble(design: ShelterDesign, weatherFor?: WeatherFor): Simula
   const storeys: Storeys = design.storeys ?? 1;
   request =
     shape === 'box'
-      ? setSize(request, { lengthM: design.lengthM, widthM: design.widthM, heightM: design.heightM }, storeys)
+      ? setSize(
+          request,
+          { lengthM: design.lengthM, widthM: design.widthM, heightM: design.heightM },
+          storeys,
+        )
       : setShapeFacets(request, shape, design.lengthM, design.heightM, storeys);
   // Two storeys: single-zone approximation, one intermediate slab
   // StorageElement (API.md §3). Schema rejects dome + storeys 2, so this is

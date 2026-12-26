@@ -290,16 +290,28 @@ describe('designs', () => {
     const id = created.json().id;
     expect(created.json().ansysStartedAt).toBeNull();
 
-    const first = await a.inject({ method: 'POST', url: `/api/designs/${id}/ansys`, headers: { cookie } });
+    const first = await a.inject({
+      method: 'POST',
+      url: `/api/designs/${id}/ansys`,
+      headers: { cookie },
+    });
     expect(first.statusCode).toBe(200);
     const startedAt = first.json().ansysStartedAt;
     expect(typeof startedAt).toBe('string');
 
-    const second = await a.inject({ method: 'POST', url: `/api/designs/${id}/ansys`, headers: { cookie } });
+    const second = await a.inject({
+      method: 'POST',
+      url: `/api/designs/${id}/ansys`,
+      headers: { cookie },
+    });
     expect(second.statusCode).toBe(200);
     expect(second.json().ansysStartedAt).toBe(startedAt); // idempotent, not restarted
 
-    const del = await a.inject({ method: 'DELETE', url: `/api/designs/${id}/ansys`, headers: { cookie } });
+    const del = await a.inject({
+      method: 'DELETE',
+      url: `/api/designs/${id}/ansys`,
+      headers: { cookie },
+    });
     expect(del.statusCode).toBe(200);
     expect(del.json().ansysStartedAt).toBeNull();
   });
@@ -316,7 +328,11 @@ describe('designs', () => {
     });
     const id = created.json().id;
 
-    const start = await a.inject({ method: 'POST', url: `/api/designs/${id}/ansys`, headers: { cookie: otherCookie } });
+    const start = await a.inject({
+      method: 'POST',
+      url: `/api/designs/${id}/ansys`,
+      headers: { cookie: otherCookie },
+    });
     expect(start.statusCode).toBe(404);
 
     const cancel = await a.inject({
@@ -337,7 +353,11 @@ describe('designs', () => {
       payload: { name: 'Shelter', design: defaults },
     });
     const id = created.json().id;
-    const started = await a.inject({ method: 'POST', url: `/api/designs/${id}/ansys`, headers: { cookie } });
+    const started = await a.inject({
+      method: 'POST',
+      url: `/api/designs/${id}/ansys`,
+      headers: { cookie },
+    });
     const startedAt = started.json().ansysStartedAt;
 
     const updated = await a.inject({

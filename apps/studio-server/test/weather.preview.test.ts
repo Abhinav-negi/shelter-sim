@@ -34,14 +34,20 @@ describe('POST /api/simulate/preview — custom location', () => {
     expect(body.weatherProvenance.source).toBe('open-meteo');
     expect(body.weatherProvenance.year).toBe(2023);
     expect(Array.isArray(body.weatherProvenance.notes)).toBe(true);
-    expect(body.weatherProvenance.notes.some((n: string) => n.includes('standardMeridian'))).toBe(true);
+    expect(body.weatherProvenance.notes.some((n: string) => n.includes('standardMeridian'))).toBe(
+      true,
+    );
     expect(body.weatherProvenance.notes.some((n: string) => n.includes('groundAlbedo'))).toBe(true);
   });
 
   it('a preset location gets no weatherProvenance (unaffected by P3)', async () => {
     const app = buildApp();
     const { defaults } = buildOptions();
-    const res = await app.inject({ method: 'POST', url: '/api/simulate/preview', payload: defaults });
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/simulate/preview',
+      payload: defaults,
+    });
     expect(res.statusCode).toBe(200);
     expect(res.json().weatherProvenance).toBeUndefined();
   });

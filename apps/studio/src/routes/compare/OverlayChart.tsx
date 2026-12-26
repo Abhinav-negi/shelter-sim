@@ -24,7 +24,12 @@ export interface OverlayDesign {
   result: ResultJson;
 }
 
-const SERIES_COLORS = ['var(--ink)', 'var(--thermal-hottest)', 'var(--thermal-coldest)', 'var(--thermal-warm)'];
+const SERIES_COLORS = [
+  'var(--ink)',
+  'var(--thermal-hottest)',
+  'var(--thermal-coldest)',
+  'var(--thermal-warm)',
+];
 
 type Point = { hour: number } & Record<string, number>;
 

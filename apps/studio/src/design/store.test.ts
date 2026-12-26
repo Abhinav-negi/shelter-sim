@@ -102,7 +102,13 @@ describe('ShelterDesign store', () => {
 
   it('setLocation, setAzimuthDeg, setNightShutters, setOccupancyPresetId each set their field', () => {
     useShelterDesign.getState().loadDesign(sample);
-    const custom = { kind: 'custom' as const, name: 'Base camp', lat: 34.1, lon: 77.5, elevation: 3500 };
+    const custom = {
+      kind: 'custom' as const,
+      name: 'Base camp',
+      lat: 34.1,
+      lon: 77.5,
+      elevation: 3500,
+    };
     useShelterDesign.getState().setLocation(custom);
     useShelterDesign.getState().setAzimuthDeg(45);
     useShelterDesign.getState().setNightShutters(false);

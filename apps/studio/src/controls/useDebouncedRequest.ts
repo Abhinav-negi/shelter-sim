@@ -25,7 +25,11 @@ export function useDebouncedRequest<T, R>(
   delayMs: number,
   fn: (input: T, signal: AbortSignal) => Promise<R>,
 ): DebouncedRequestState<R> & { retry: () => void } {
-  const [state, setState] = useState<DebouncedRequestState<R>>({ status: 'idle', data: null, error: null });
+  const [state, setState] = useState<DebouncedRequestState<R>>({
+    status: 'idle',
+    data: null,
+    error: null,
+  });
   const controllerRef = useRef<AbortController | null>(null);
   const lastInputRef = useRef<T | null>(null);
 
@@ -41,7 +45,11 @@ export function useDebouncedRequest<T, R>(
       },
       (err: unknown) => {
         if (controller.signal.aborted) return;
-        setState((s) => ({ status: 'error', data: s.data, error: err instanceof Error ? err.message : 'Request failed' }));
+        setState((s) => ({
+          status: 'error',
+          data: s.data,
+          error: err instanceof Error ? err.message : 'Request failed',
+        }));
       },
     );
   }

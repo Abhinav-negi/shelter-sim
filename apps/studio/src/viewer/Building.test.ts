@@ -37,7 +37,11 @@ function wall(orientation: WallGeometry['orientation'], facadeWidth: number): Wa
 /** The max |coordinate along `uAxis`| among vertices sitting at a given
  *  coordinate along the other (depth) axis — i.e. "how wide is this wall's
  *  cross-section at this particular depth slice". */
-function maxUAt(geom: ReturnType<typeof buildWallGeometry>, uAxis: 'x' | 'z', depthValue: number): number {
+function maxUAt(
+  geom: ReturnType<typeof buildWallGeometry>,
+  uAxis: 'x' | 'z',
+  depthValue: number,
+): number {
   const pos = geom.attributes.position!; // ExtrudeGeometry always has a position attribute
   const getU = uAxis === 'x' ? (i: number) => pos.getX(i) : (i: number) => pos.getZ(i);
   const getDepth = uAxis === 'x' ? (i: number) => pos.getZ(i) : (i: number) => pos.getX(i);
@@ -162,7 +166,8 @@ describe('buildRingWallGeometry — generalised mitre, N=12 (G3)', () => {
     const xzSet = (geom: ReturnType<typeof buildRingWallGeometry>) => {
       const pos = geom.attributes.position!;
       const set = new Set<string>();
-      for (let i = 0; i < pos.count; i++) set.add(`${pos.getX(i).toFixed(6)},${pos.getZ(i).toFixed(6)}`);
+      for (let i = 0; i < pos.count; i++)
+        set.add(`${pos.getX(i).toFixed(6)},${pos.getZ(i).toFixed(6)}`);
       return set;
     };
 
@@ -184,7 +189,8 @@ describe('buildRingWallGeometry — generalised mitre, N=12 (G3)', () => {
       const geom = buildRingWallGeometry(scene, ringWall(-150 + k * 30, chord));
       const pos = geom.attributes.position!;
       let maxRadius = 0;
-      for (let i = 0; i < pos.count; i++) maxRadius = Math.max(maxRadius, Math.hypot(pos.getX(i), pos.getZ(i)));
+      for (let i = 0; i < pos.count; i++)
+        maxRadius = Math.max(maxRadius, Math.hypot(pos.getX(i), pos.getZ(i)));
       expect(maxRadius).toBeCloseTo(expectedCornerRadius, 6);
     }
   });

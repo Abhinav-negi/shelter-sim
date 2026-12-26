@@ -40,7 +40,8 @@ export function decodePng(buf) {
       colorType = data.readUInt8(9);
       const interlace = data.readUInt8(12);
       if (bitDepth !== 8) throw new Error(`unsupported PNG bit depth ${bitDepth}`);
-      if (colorType !== 2 && colorType !== 6) throw new Error(`unsupported PNG colour type ${colorType}`);
+      if (colorType !== 2 && colorType !== 6)
+        throw new Error(`unsupported PNG colour type ${colorType}`);
       if (interlace !== 0) throw new Error('interlaced PNG unsupported');
     } else if (type === 'IDAT') {
       idatChunks.push(data);

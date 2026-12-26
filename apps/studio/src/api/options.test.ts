@@ -15,7 +15,13 @@ afterEach(() => {
 
 describe('options wrapper', () => {
   it('getOptions GETs /options', async () => {
-    const options = { locations: [], presets: [], materials: [], glazings: [], occupancyPresets: [] };
+    const options = {
+      locations: [],
+      presets: [],
+      materials: [],
+      glazings: [],
+      occupancyPresets: [],
+    };
     vi.mocked(fetch).mockResolvedValue(jsonResponse(options));
     const result = await getOptions();
     expect(fetch).toHaveBeenCalledWith('/api/options', {

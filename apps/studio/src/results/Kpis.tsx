@@ -29,7 +29,11 @@ export function Kpis({ kpis }: { kpis: SimulationKpis }) {
       <KpiRow label="Decrement factor" value={kpis.decrementFactor.toFixed(2)} unit="" />
       <KpiRow label="Time lag" value={fmt1(kpis.timeLagHours)} unit="h" />
       <KpiRow label="Auxiliary heat" value={fmt1(kpis.auxEnergyKWhPerDay)} unit="kWh/day" />
-      <KpiRow label="Kerosene equivalent" value={fmt0(kpis.keroseneEquivalentLitresPerYear)} unit="L/yr" />
+      <KpiRow
+        label="Kerosene equivalent"
+        value={fmt0(kpis.keroseneEquivalentLitresPerYear)}
+        unit="L/yr"
+      />
     </div>
   );
 }

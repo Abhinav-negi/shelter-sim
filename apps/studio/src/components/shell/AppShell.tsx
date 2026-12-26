@@ -26,7 +26,10 @@ export function AppShell() {
             Studio
           </Link>
           {inApp ? (
-            <button onClick={handleLogout} className="text-sm text-ink-muted transition-colors hover:text-ink">
+            <button
+              onClick={handleLogout}
+              className="text-sm text-ink-muted transition-colors hover:text-ink"
+            >
               Log out
             </button>
           ) : null}

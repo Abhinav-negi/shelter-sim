@@ -41,7 +41,11 @@ export function Register() {
       <p className="mt-1 text-sm text-ink-muted">Save and compare your shelter designs.</p>
 
       <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5" noValidate>
-        <FieldRow label="Name" htmlFor="name" error={error?.field === 'name' ? error.message : undefined}>
+        <FieldRow
+          label="Name"
+          htmlFor="name"
+          error={error?.field === 'name' ? error.message : undefined}
+        >
           <Input
             id="name"
             autoComplete="name"
@@ -50,7 +54,11 @@ export function Register() {
             onChange={(e) => setName(e.target.value)}
           />
         </FieldRow>
-        <FieldRow label="Email" htmlFor="email" error={error?.field === 'email' ? error.message : undefined}>
+        <FieldRow
+          label="Email"
+          htmlFor="email"
+          error={error?.field === 'email' ? error.message : undefined}
+        >
           <Input
             id="email"
             type="email"
@@ -76,7 +84,9 @@ export function Register() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </FieldRow>
-        {error && !error.field ? <p className="text-xs text-thermal-hottest">{error.message}</p> : null}
+        {error && !error.field ? (
+          <p className="text-xs text-thermal-hottest">{error.message}</p>
+        ) : null}
         <Button type="submit" disabled={loading}>
           {loading ? 'Creating account…' : 'Create account'}
         </Button>

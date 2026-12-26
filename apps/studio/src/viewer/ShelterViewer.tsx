@@ -106,11 +106,21 @@ function Ground({ radius, color }: { radius: number; color: string }) {
   );
 }
 
-function Scene({ design, options, hour, autoRotate = false, interactive = false, frameShift = false }: ShelterViewerProps) {
+function Scene({
+  design,
+  options,
+  hour,
+  autoRotate = false,
+  interactive = false,
+  frameShift = false,
+}: ShelterViewerProps) {
   const colors = useThemeColors();
   const geometry = useMemo(() => buildSceneGeometry(design, options), [design, options]);
   const { lat, lon } = useMemo(() => resolveLatLon(design, options), [design, options]);
-  const sunDir = useMemo(() => sunDirection(lat, lon, design.date, hour), [lat, lon, design.date, hour]);
+  const sunDir = useMemo(
+    () => sunDirection(lat, lon, design.date, hour),
+    [lat, lon, design.date, hour],
+  );
 
   // G4 (condition 2): cursor becomes a pointer while hovering a selectable
   // part. Imperative DOM style, not a Canvas/R3F prop — no `invalidate()`
@@ -156,7 +166,9 @@ function Scene({ design, options, hour, autoRotate = false, interactive = false,
     };
     w.__g4PartScreenPosition = (part) => {
       const [x, y, z] = anchorPosition(geometry, part);
-      const v = new Vector3(x, y, z).applyAxisAngle(new Vector3(0, 1, 0), geometry.rotationY).project(camera);
+      const v = new Vector3(x, y, z)
+        .applyAxisAngle(new Vector3(0, 1, 0), geometry.rotationY)
+        .project(camera);
       return { x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height };
     };
     w.__g4GetSelection = () => {
@@ -223,7 +235,10 @@ function Scene({ design, options, hour, autoRotate = false, interactive = false,
   // theme-agnostic mix keeps light mode's ground essentially unchanged
   // (hairline is close to surface there) while giving dark mode's ground
   // enough headroom for the shadow to actually read against it.
-  const groundColor = useMemo(() => mix(colors.surface, colors.hairline, 0.4), [colors.surface, colors.hairline]);
+  const groundColor = useMemo(
+    () => mix(colors.surface, colors.hairline, 0.4),
+    [colors.surface, colors.hairline],
+  );
   const sunColor = colors.thermalWarm;
   const buildingCenter: [number, number, number] = [0, geometry.buildingHeightM / 2, 0];
 
@@ -241,7 +256,11 @@ function Scene({ design, options, hour, autoRotate = false, interactive = false,
       <hemisphereLight args={[SKY_COLOR, colors.hairline, sunUp ? 0.65 : 0.35]} />
       <ambientLight intensity={sunUp ? 0.2 : 0.3} />
       <directionalLight
-        position={[sunDir.x * sunDistance, Math.max(sunDir.y, 0.05) * sunDistance, sunDir.z * sunDistance]}
+        position={[
+          sunDir.x * sunDistance,
+          Math.max(sunDir.y, 0.05) * sunDistance,
+          sunDir.z * sunDistance,
+        ]}
         intensity={sunUp ? 1.9 : 0.15}
         color={SUN_COLOR}
         castShadow
@@ -257,7 +276,9 @@ function Scene({ design, options, hour, autoRotate = false, interactive = false,
 
       <Ground radius={groundRadius} color={groundColor} />
       <Compass geometry={geometry} colors={colors} />
-      {sunUp && <Sun direction={sunDir} radius={sunDistance} center={buildingCenter} color={sunColor} />}
+      {sunUp && (
+        <Sun direction={sunDir} radius={sunDistance} center={buildingCenter} color={sunColor} />
+      )}
 
       <group rotation={[0, geometry.rotationY, 0]}>
         <Building geometry={geometry} interactive={interactive} accent={colors.accent} />
@@ -282,9 +303,9 @@ function Scene({ design, options, hour, autoRotate = false, interactive = false,
 
 /** A view-only R3F scene of the current ShelterDesign. Pure props in, no
  *  store coupling — the caller (e.g. F3's Studio page, or the /dev/viewer
-  *  preview route) decides where `design`/`options`/`hour` come from.
-  *  `autoRotate` (G5, landing hero) and `interactive` (G4, Studio selection)
-  *  are both optional and default off. */
+ *  preview route) decides where `design`/`options`/`hour` come from.
+ *  `autoRotate` (G5, landing hero) and `interactive` (G4, Studio selection)
+ *  are both optional and default off. */
 export function ShelterViewer({
   design,
   options,

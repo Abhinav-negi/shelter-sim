@@ -48,7 +48,11 @@ export function OpeningsSection({ options }: { options: Options }) {
           part={`window:${key}`}
         />
       ))}
-      <FieldRow label="Glazing" htmlFor={glazingFieldId} {...(glazing?.blurb ? { hint: glazing.blurb } : {})}>
+      <FieldRow
+        label="Glazing"
+        htmlFor={glazingFieldId}
+        {...(glazing?.blurb ? { hint: glazing.blurb } : {})}
+      >
         <Select
           id={glazingFieldId}
           value={glazingId}

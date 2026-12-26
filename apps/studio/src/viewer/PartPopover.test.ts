@@ -29,7 +29,10 @@ function makeScene(overrides: Partial<SceneGeometry> = {}): SceneGeometry {
   };
 }
 
-function wall(orientation: WallGeometry['orientation'], window: WallGeometry['window']): WallGeometry {
+function wall(
+  orientation: WallGeometry['orientation'],
+  window: WallGeometry['window'],
+): WallGeometry {
   return { orientation, facadeWidth: 5, window };
 }
 

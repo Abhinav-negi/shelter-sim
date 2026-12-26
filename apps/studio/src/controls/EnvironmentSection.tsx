@@ -1,5 +1,9 @@
 import { useId, useState } from 'react';
-import type { LocationSearchResult, Options, WeatherProvenanceSummary } from '@shelter/studio-server';
+import type {
+  LocationSearchResult,
+  Options,
+  WeatherProvenanceSummary,
+} from '@shelter/studio-server';
 import { FieldRow, Input, Segmented, Select } from '../components/ui';
 import { useShelterDesign } from '../design/store';
 import { LocationSearch } from './LocationSearch';
@@ -21,7 +25,13 @@ export function EnvironmentSection({
   const presetFieldId = useId();
 
   function selectCustom(r: LocationSearchResult) {
-    setLocation({ kind: 'custom', name: `${r.name}${r.admin1 ? `, ${r.admin1}` : ''}`, lat: r.lat, lon: r.lon, elevation: r.elevation });
+    setLocation({
+      kind: 'custom',
+      name: `${r.name}${r.admin1 ? `, ${r.admin1}` : ''}`,
+      lat: r.lat,
+      lon: r.lon,
+      elevation: r.elevation,
+    });
   }
 
   return (
@@ -60,11 +70,18 @@ export function EnvironmentSection({
         </FieldRow>
       )}
       <FieldRow label="Date" htmlFor={dateFieldId}>
-        <Input id={dateFieldId} type="date" mono value={date} onChange={(e) => setDate(e.target.value)} />
+        <Input
+          id={dateFieldId}
+          type="date"
+          mono
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
       </FieldRow>
       {weatherProvenance ? (
         <p className="text-xs text-ink-muted">
-          Weather: {weatherProvenance.source} ({weatherProvenance.year}). {weatherProvenance.notes.join(' ')}
+          Weather: {weatherProvenance.source} ({weatherProvenance.year}).{' '}
+          {weatherProvenance.notes.join(' ')}
         </p>
       ) : null}
     </Section>

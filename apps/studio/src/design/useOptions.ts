@@ -32,7 +32,10 @@ export function useOptions(): UseOptionsResult {
       },
       (err: unknown) => {
         if (!cancelled) {
-          setState({ options: null, error: err instanceof Error ? err.message : 'Failed to load options' });
+          setState({
+            options: null,
+            error: err instanceof Error ? err.message : 'Failed to load options',
+          });
         }
       },
     );

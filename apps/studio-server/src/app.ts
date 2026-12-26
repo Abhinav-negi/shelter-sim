@@ -261,22 +261,18 @@ export function buildApp(opts: BuildAppOptions = {}): FastifyInstance {
 
   // Custom locations resolve weather asynchronously inside prepareRequest
   // (design/prepare.ts), the same path persisted runs use.
-  app.post(
-    '/api/simulate/preview',
-    { schema: { body: shelterDesignSchema() } },
-    async (req) => {
-      const { request, weatherProvenance } = await prepareRequest(
-        req.body as ShelterDesign,
-        fetchImpl,
-      );
-      const { kpis, result } = await fastPhysics.run(request);
-      return {
-        kpis,
-        result: resultToJson(result),
-        ...(weatherProvenance ? { weatherProvenance } : {}),
-      };
-    },
-  );
+  app.post('/api/simulate/preview', { schema: { body: shelterDesignSchema() } }, async (req) => {
+    const { request, weatherProvenance } = await prepareRequest(
+      req.body as ShelterDesign,
+      fetchImpl,
+    );
+    const { kpis, result } = await fastPhysics.run(request);
+    return {
+      kpis,
+      result: resultToJson(result),
+      ...(weatherProvenance ? { weatherProvenance } : {}),
+    };
+  });
 
   return app;
 }

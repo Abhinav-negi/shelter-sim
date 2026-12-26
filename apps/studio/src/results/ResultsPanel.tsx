@@ -29,7 +29,10 @@ function Insights({ kpis }: { kpis: PreviewResponse['kpis'] }) {
   return (
     <div className="flex flex-col gap-2">
       {insights.map((insight, i) => (
-        <p key={i} className={`border-l-2 py-0.5 pl-3 text-sm text-ink ${severityBorder[insight.severity]}`}>
+        <p
+          key={i}
+          className={`border-l-2 py-0.5 pl-3 text-sm text-ink ${severityBorder[insight.severity]}`}
+        >
           {insight.text}
         </p>
       ))}
@@ -52,7 +55,10 @@ function StatusLine({
     return (
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="text-thermal-hottest">
-          {hasData ? 'Preview update failed — showing the last successful result.' : 'Preview failed.'} {error}
+          {hasData
+            ? 'Preview update failed — showing the last successful result.'
+            : 'Preview failed.'}{' '}
+          {error}
         </span>
         <Button variant="secondary" onClick={onRetry} className="shrink-0 px-2 py-1 text-xs">
           Retry
@@ -62,7 +68,9 @@ function StatusLine({
   }
   if (status === 'pending') return <p className="text-xs text-ink-muted">Preparing…</p>;
   if (status === 'loading') {
-    return <p className="text-xs text-ink-muted">{hasData ? 'Updating…' : 'Running thermal model…'}</p>;
+    return (
+      <p className="text-xs text-ink-muted">{hasData ? 'Updating…' : 'Running thermal model…'}</p>
+    );
   }
   return null;
 }
@@ -89,11 +97,15 @@ export function ResultsPanel({ status, data, error, onRetry }: ResultsPanelProps
         <TemperatureChart result={result} />
       </section>
       <section>
-        <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-muted">Heat-flow pathways</h3>
+        <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-muted">
+          Heat-flow pathways
+        </h3>
         <HeatFlowChart result={result} />
       </section>
       <section>
-        <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-muted">Key figures</h3>
+        <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-muted">
+          Key figures
+        </h3>
         <Kpis kpis={data.kpis} />
       </section>
       {data.weatherProvenance ? (

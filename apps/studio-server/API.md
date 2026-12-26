@@ -129,7 +129,7 @@ The engine (`packages/engine/src/types.ts:67`) has no notion of "box" -- `Buildi
 just a flat list of `Surface{type,area,tilt,azimuth,construction,...}`. `apps/studio-server`'s
 `design/assemble.ts` is the ONLY place a shape exists; the frozen `packages/**` is unchanged by G2.
 
-`windowWwr.{S,E,W,N}` names a *quadrant*, not a single wall. `wallsInQuadrant(orientation)`
+`windowWwr.{S,E,W,N}` names a _quadrant_, not a single wall. `wallsInQuadrant(orientation)`
 (`design/assemble.ts`) collects every `wall`-type surface within **±45° of the cardinal azimuth**
 (ties at exactly ±45°/±135° go to S/N, never E/W), and the quadrant's WWR ratio is applied to EACH
 of those walls' own area -- since every wall in a quadrant gets the same ratio, the window area
@@ -149,7 +149,7 @@ surface TYPE's construction, applied after this step -- still apply uniformly no
 facets exist of that type.
 
 - **Cylinder** (`lengthM` = diameter `D`, radius `r = D/2`): 12 wall facets at azimuth `-150,
-  -120, ..., 180` (30° apart), each `area = pi*D*h/12` where `h = heightM * storeys`. One roof and
+-120, ..., 180` (30° apart), each `area = pi*D*h/12` where `h = heightM * storeys`. One roof and
   one floor facet, each `area = pi*r^2`. `building.volume = pi*r^2*h`.
 - **Dome** (hemisphere, `lengthM` = diameter; `widthM`/`heightM` ignored; `storeys` must be 1): 3
   equal-HEIGHT elevation bands (each `dz = r/3`) x 12 azimuth sectors (same 30° spacing). Every
@@ -188,8 +188,8 @@ one indoor-air node. Both shapes it applies to (box, cylinder; dome is 1-storey 
     interior convective coefficient, doubled because the single-zone approximation exposes BOTH
     faces of the slab (top and bottom) to the same air node.
   - `kind: 'rock'`, `surfaceAreaToRoom = 2 * footprint`.
-  These constants are approximations, not measured values -- exactly the kind of simplification
-  the project discloses rather than hides; the UI must label 2 storeys as an approximation.
+    These constants are approximations, not measured values -- exactly the kind of simplification
+    the project discloses rather than hides; the UI must label 2 storeys as an approximation.
 
 ## 4. `POST /api/simulate/preview`
 
@@ -252,7 +252,7 @@ year **2023** (matches the bundled TMY / `defaults.date`):
 2. **Fetch** -- Open-Meteo archive (`@shelter/data`'s `openMeteoUrl`/`parseOpenMeteo`, frozen builders),
    with `&timezone=auto` appended by this file (the frozen builder issues no `timezone` param, so the
    response would otherwise be UTC with no offset to read -- `RawWeather.startHour` is documented as a
-   *local* clock hour, so this also fixes correctness, not just the offset). Falls back to NASA POWER
+   _local_ clock hour, so this also fixes correctness, not just the offset). Falls back to NASA POWER
    (`nasaPowerUrl`/`parseNasaPower`) on any Open-Meteo failure (network, non-2xx, parse, or
    `normaliseWeather` validation). If both fail: throws, **no fallback to a preset site** (project rule --
    weather values are never invented).
@@ -314,25 +314,25 @@ interface ApiError {
 } // field only on VALIDATION_ERROR
 ```
 
-| Code                          | HTTP | Source                                                                 |
-| ------------------------------ | ---- | ----------------------------------------------------------------------- |
-| `VALIDATION_ERROR`             | 400  | `ShelterDesign` itself malformed (bad type, out-of-range, unknown id) — `field` names the offending dotted key, e.g. `"wallConstruction.thicknessM"` |
-| `CUSTOM_LOCATION_UNAVAILABLE`  | 422  | `location.kind==='custom'` and no `weatherFor` hook is wired up (dead in practice since P3; kept for a caller that constructs `assemble()` directly with no `weatherFor`) |
-| `UPSTREAM_UNAVAILABLE`         | 502  | `GET /api/locations/search` or custom-location weather fetch: Open-Meteo (and, for weather, NASA POWER too) unreachable/non-2xx (P3) |
-| `INVALID_INPUT`                | 400  | engine: assembled `SimulationRequest` invalid                          |
-| `GEOMETRY_INCONSISTENT`        | 400  | engine                                                                  |
-| `WEATHER_INVALID`               | 422  | engine                                                                  |
-| `UNKNOWN_MATERIAL`             | 422  | engine                                                                  |
-| `UNKNOWN_GLAZING`              | 422  | engine                                                                  |
-| `DATA_SCHEMA_MISMATCH`         | 422  | engine                                                                  |
-| `SOLVER_DIVERGED`              | 500  | engine                                                                  |
-| `SINGULAR_MATRIX`              | 500  | engine                                                                  |
-| `PAYLOAD_TOO_LARGE`            | 413  | body over 5 MB                                                         |
-| `INTERNAL_ERROR`               | 500  | anything unexpected                                                    |
-| `UNAUTHENTICATED`              | 401  | (P2) missing/invalid/expired auth cookie on a protected route          |
-| `EMAIL_TAKEN`                  | 409  | (P2) `POST /api/auth/register` with an email already in use            |
-| `INVALID_CREDENTIALS`          | 401  | (P2) `POST /api/auth/login` with a wrong password OR an unknown email — same message either way |
-| `NOT_FOUND`                    | 404  | (P2) a design/simulation id that doesn't exist, or belongs to another user (ownership misses are 404, never 403) |
+| Code                          | HTTP | Source                                                                                                                                                                    |
+| ----------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VALIDATION_ERROR`            | 400  | `ShelterDesign` itself malformed (bad type, out-of-range, unknown id) — `field` names the offending dotted key, e.g. `"wallConstruction.thicknessM"`                      |
+| `CUSTOM_LOCATION_UNAVAILABLE` | 422  | `location.kind==='custom'` and no `weatherFor` hook is wired up (dead in practice since P3; kept for a caller that constructs `assemble()` directly with no `weatherFor`) |
+| `UPSTREAM_UNAVAILABLE`        | 502  | `GET /api/locations/search` or custom-location weather fetch: Open-Meteo (and, for weather, NASA POWER too) unreachable/non-2xx (P3)                                      |
+| `INVALID_INPUT`               | 400  | engine: assembled `SimulationRequest` invalid                                                                                                                             |
+| `GEOMETRY_INCONSISTENT`       | 400  | engine                                                                                                                                                                    |
+| `WEATHER_INVALID`             | 422  | engine                                                                                                                                                                    |
+| `UNKNOWN_MATERIAL`            | 422  | engine                                                                                                                                                                    |
+| `UNKNOWN_GLAZING`             | 422  | engine                                                                                                                                                                    |
+| `DATA_SCHEMA_MISMATCH`        | 422  | engine                                                                                                                                                                    |
+| `SOLVER_DIVERGED`             | 500  | engine                                                                                                                                                                    |
+| `SINGULAR_MATRIX`             | 500  | engine                                                                                                                                                                    |
+| `PAYLOAD_TOO_LARGE`           | 413  | body over 5 MB                                                                                                                                                            |
+| `INTERNAL_ERROR`              | 500  | anything unexpected                                                                                                                                                       |
+| `UNAUTHENTICATED`             | 401  | (P2) missing/invalid/expired auth cookie on a protected route                                                                                                             |
+| `EMAIL_TAKEN`                 | 409  | (P2) `POST /api/auth/register` with an email already in use                                                                                                               |
+| `INVALID_CREDENTIALS`         | 401  | (P2) `POST /api/auth/login` with a wrong password OR an unknown email — same message either way                                                                           |
+| `NOT_FOUND`                   | 404  | (P2) a design/simulation id that doesn't exist, or belongs to another user (ownership misses are 404, never 403)                                                          |
 
 `STATUS_BY_CODE` for the engine codes is reused verbatim from `apps/server/src/app.ts`.
 
@@ -361,12 +361,12 @@ interface PublicUser {
 } // never passwordHash
 ```
 
-| Route | Auth | Body | 200/201 |
-|---|---|---|---|
-| `POST /api/auth/register` | – | `{email, password (min 8 chars), name}` | 201 `{user: PublicUser}`, sets the cookie. Duplicate email → 409 `EMAIL_TAKEN`. |
-| `POST /api/auth/login` | – | `{email, password}` | 200 `{user: PublicUser}`, sets the cookie. Wrong password or unknown email → 401 `INVALID_CREDENTIALS` (identical message either way). |
-| `POST /api/auth/logout` | – | – | 200 `{ok: true}`, clears the cookie. |
-| `GET /api/auth/me` | ✓ | – | 200 `{user: PublicUser}`. No/invalid cookie → 401 `UNAUTHENTICATED`. |
+| Route                     | Auth | Body                                    | 200/201                                                                                                                                |
+| ------------------------- | ---- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/auth/register` | –    | `{email, password (min 8 chars), name}` | 201 `{user: PublicUser}`, sets the cookie. Duplicate email → 409 `EMAIL_TAKEN`.                                                        |
+| `POST /api/auth/login`    | –    | `{email, password}`                     | 200 `{user: PublicUser}`, sets the cookie. Wrong password or unknown email → 401 `INVALID_CREDENTIALS` (identical message either way). |
+| `POST /api/auth/logout`   | –    | –                                       | 200 `{ok: true}`, clears the cookie.                                                                                                   |
+| `GET /api/auth/me`        | ✓    | –                                       | 200 `{user: PublicUser}`. No/invalid cookie → 401 `UNAUTHENTICATED`.                                                                   |
 
 ## 8. Designs (P2)
 
@@ -386,15 +386,15 @@ interface DesignSummary {
 }
 ```
 
-| Route | Body | 200/201 |
-|---|---|---|
-| `POST /api/designs` | `{name, design}` | 201 `DesignSummary` |
-| `GET /api/designs` | – | 200 `DesignSummary[]`, newest (`updatedAt`) first |
-| `GET /api/designs/:id` | – | 200 `DesignSummary` |
-| `PUT /api/designs/:id` | `{name, design}` (whole replacement, same schema as POST) | 200 `DesignSummary` (`ansysStartedAt` unchanged) |
-| `DELETE /api/designs/:id` | – | 204, empty body |
-| `POST /api/designs/:id/ansys` | – | 200 `DesignSummary`. Placeholder "run on ANSYS": idempotent — a design that's already running keeps its original `ansysStartedAt`. |
-| `DELETE /api/designs/:id/ansys` | – | 200 `DesignSummary`, `ansysStartedAt` back to `null`. |
+| Route                           | Body                                                      | 200/201                                                                                                                            |
+| ------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/designs`             | `{name, design}`                                          | 201 `DesignSummary`                                                                                                                |
+| `GET /api/designs`              | –                                                         | 200 `DesignSummary[]`, newest (`updatedAt`) first                                                                                  |
+| `GET /api/designs/:id`          | –                                                         | 200 `DesignSummary`                                                                                                                |
+| `PUT /api/designs/:id`          | `{name, design}` (whole replacement, same schema as POST) | 200 `DesignSummary` (`ansysStartedAt` unchanged)                                                                                   |
+| `DELETE /api/designs/:id`       | –                                                         | 204, empty body                                                                                                                    |
+| `POST /api/designs/:id/ansys`   | –                                                         | 200 `DesignSummary`. Placeholder "run on ANSYS": idempotent — a design that's already running keeps its original `ansysStartedAt`. |
+| `DELETE /api/designs/:id/ansys` | –                                                         | 200 `DesignSummary`, `ansysStartedAt` back to `null`.                                                                              |
 
 ## 9. Simulations (P2)
 
@@ -420,11 +420,11 @@ interface SimulationFull extends SimulationSummary {
 }
 ```
 
-| Route | Auth | 200/201 |
-|---|---|---|
+| Route                               | Auth    | 200/201                                                                                                |
+| ----------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
 | `POST /api/designs/:id/simulations` | ✓ owner | 201 `SimulationFull`. Design not owned → 404 `NOT_FOUND`; engine/validation failures reuse §6's codes. |
-| `GET /api/designs/:id/simulations` | ✓ owner | 200 `SimulationSummary[]` (no `result`), newest first. |
-| `GET /api/simulations/:id` | ✓ owner | 200 `SimulationFull` (with `result`). Not owned → 404 `NOT_FOUND`. |
+| `GET /api/designs/:id/simulations`  | ✓ owner | 200 `SimulationSummary[]` (no `result`), newest first.                                                 |
+| `GET /api/simulations/:id`          | ✓ owner | 200 `SimulationFull` (with `result`). Not owned → 404 `NOT_FOUND`.                                     |
 
 ## 10. Environment
 

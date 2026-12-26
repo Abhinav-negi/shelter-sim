@@ -60,7 +60,10 @@ export function useThemeColors(): SceneColors {
     media.addEventListener('change', update);
 
     const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
 
     return () => {
       media.removeEventListener('change', update);

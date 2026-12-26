@@ -5,7 +5,10 @@ describe('cameraDistance', () => {
   const footprint = 5;
 
   it('reduces to the original footprint*factor formula at the reference (landscape) aspect', () => {
-    expect(cameraDistance(footprint, REFERENCE_ASPECT)).toBeCloseTo(footprint * BASE_DISTANCE_FACTOR, 9);
+    expect(cameraDistance(footprint, REFERENCE_ASPECT)).toBeCloseTo(
+      footprint * BASE_DISTANCE_FACTOR,
+      9,
+    );
   });
 
   it('stays at the base distance for any aspect at least as wide as the reference (no extra zoom-in)', () => {

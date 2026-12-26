@@ -74,15 +74,14 @@ export function sunAngle(
   const delta = declination(doy) * DEG2RAD;
   const phi = latitude * DEG2RAD;
 
-  const sinAlt = Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.cos(omega);
+  const sinAlt =
+    Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.cos(omega);
   const altitude = Math.asin(Math.max(-1, Math.min(1, sinAlt))) * RAD2DEG;
 
   // atan2 form: robust at the poles and across solar noon.
   const azimuth =
-    Math.atan2(
-      Math.sin(omega),
-      Math.cos(omega) * Math.sin(phi) - Math.tan(delta) * Math.cos(phi),
-    ) * RAD2DEG;
+    Math.atan2(Math.sin(omega), Math.cos(omega) * Math.sin(phi) - Math.tan(delta) * Math.cos(phi)) *
+    RAD2DEG;
 
   return { altitude, azimuth };
 }

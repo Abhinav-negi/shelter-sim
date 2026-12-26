@@ -44,7 +44,13 @@ function ShapeCard({
   );
 }
 
-export function ShapeStrip({ options, Viewer }: { options: Options; Viewer: ComponentType<ShelterViewerProps> }) {
+export function ShapeStrip({
+  options,
+  Viewer,
+}: {
+  options: Options;
+  Viewer: ComponentType<ShelterViewerProps>;
+}) {
   return (
     <section className="border-b border-hairline">
       <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">

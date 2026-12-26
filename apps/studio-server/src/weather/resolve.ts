@@ -80,7 +80,8 @@ async function tryOpenMeteo(
   const json = (await fetchJson(url, fetchImpl, 'Open-Meteo archive')) as {
     utc_offset_seconds?: number;
   };
-  const utcOffsetSeconds = typeof json.utc_offset_seconds === 'number' ? json.utc_offset_seconds : 0;
+  const utcOffsetSeconds =
+    typeof json.utc_offset_seconds === 'number' ? json.utc_offset_seconds : 0;
   const standardMeridian = (utcOffsetSeconds / 3600) * 15;
   const raw: RawWeather = parseOpenMeteo(json, query);
   const weather = normaliseWeather(raw, {
@@ -118,7 +119,11 @@ async function tryNasaPower(
   return { weather, standardMeridian };
 }
 
-function buildSite(location: CustomLocation, standardMeridian: number, weather: WeatherSeries): Site {
+function buildSite(
+  location: CustomLocation,
+  standardMeridian: number,
+  weather: WeatherSeries,
+): Site {
   return {
     id: `custom:${round2(location.lat)}:${round2(location.lon)}`,
     name: location.name,
@@ -145,7 +150,11 @@ export async function resolveCustomWeather(
 ): Promise<CustomWeatherResult> {
   const lat = round2(location.lat);
   const lon = round2(location.lon);
-  const siteInput = { latitude: location.lat, longitude: location.lon, elevation: location.elevation };
+  const siteInput = {
+    latitude: location.lat,
+    longitude: location.lon,
+    elevation: location.elevation,
+  };
   const query: WeatherQuery = {
     latitude: location.lat,
     longitude: location.lon,
@@ -162,7 +171,10 @@ export async function resolveCustomWeather(
         provenance: {
           source,
           year: REFERENCE_YEAR,
-          notes: [...buildNotes(source, cached.standardMeridian), 'served from weatherCache (no network call)'],
+          notes: [
+            ...buildNotes(source, cached.standardMeridian),
+            'served from weatherCache (no network call)',
+          ],
         },
       };
     }
@@ -175,7 +187,11 @@ export async function resolveCustomWeather(
     return {
       weather,
       site: buildSite(location, standardMeridian, weather),
-      provenance: { source: 'open-meteo', year: REFERENCE_YEAR, notes: buildNotes('open-meteo', standardMeridian) },
+      provenance: {
+        source: 'open-meteo',
+        year: REFERENCE_YEAR,
+        notes: buildNotes('open-meteo', standardMeridian),
+      },
     };
   } catch (err) {
     openMeteoErr = err;
@@ -187,10 +203,15 @@ export async function resolveCustomWeather(
     return {
       weather,
       site: buildSite(location, standardMeridian, weather),
-      provenance: { source: 'nasa-power', year: REFERENCE_YEAR, notes: buildNotes('nasa-power', standardMeridian) },
+      provenance: {
+        source: 'nasa-power',
+        year: REFERENCE_YEAR,
+        notes: buildNotes('nasa-power', standardMeridian),
+      },
     };
   } catch (nasaErr) {
-    const openMeteoMsg = openMeteoErr instanceof Error ? openMeteoErr.message : String(openMeteoErr);
+    const openMeteoMsg =
+      openMeteoErr instanceof Error ? openMeteoErr.message : String(openMeteoErr);
     const nasaMsg = nasaErr instanceof Error ? nasaErr.message : String(nasaErr);
     throw new UpstreamUnavailableError(
       `Both weather sources failed for (${location.lat}, ${location.lon}): Open-Meteo: ${openMeteoMsg}; NASA POWER: ${nasaMsg}`,

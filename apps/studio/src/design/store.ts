@@ -3,7 +3,13 @@
 // api/ -> server. The viewer only *reads* the store."). Consumers should always
 // pass a selector, e.g. `useShelterDesign((s) => s.design?.lengthM)`, so a change
 // to one field doesn't rerender components that only care about another.
-import type { DesignLocation, ShelterDesign, Shape, Storeys, SurfaceConstruction } from '@shelter/studio-server';
+import type {
+  DesignLocation,
+  ShelterDesign,
+  Shape,
+  Storeys,
+  SurfaceConstruction,
+} from '@shelter/studio-server';
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 
@@ -66,7 +72,11 @@ export const useShelterDesign = create<ShelterDesignState>()(
     // `shape`/`storeys` (both optional on the wire, API.md §3) — normalise
     // them to the documented defaults here so every other setter/consumer
     // can assume they're always present.
-    loadDesign: (design) => set({ design: { ...design, shape: design.shape ?? 'box', storeys: design.storeys ?? 1 }, dirty: false }),
+    loadDesign: (design) =>
+      set({
+        design: { ...design, shape: design.shape ?? 'box', storeys: design.storeys ?? 1 },
+        dirty: false,
+      }),
     reset: (defaults) => set({ design: defaults, dirty: false }),
 
     setLocation: (location) => edit(set, () => ({ location })),

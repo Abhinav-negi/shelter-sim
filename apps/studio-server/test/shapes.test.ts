@@ -7,7 +7,12 @@ import { describe, expect, it } from 'vitest';
 import { canonicalRequestHash, simulate } from '@shelter/engine';
 import type { Surface } from '@shelter/engine';
 import { buildApp } from '../src/app.js';
-import { assemble, cylinderGeometry, domeGeometry, type ShapeTemplates } from '../src/design/assemble.js';
+import {
+  assemble,
+  cylinderGeometry,
+  domeGeometry,
+  type ShapeTemplates,
+} from '../src/design/assemble.js';
 import { buildOptions } from '../src/options.js';
 import type { ShelterDesign } from '../src/design/types.js';
 
@@ -67,7 +72,9 @@ describe('cylinderGeometry (pure, closed forms)', () => {
   it('2 storeys doubles wall area and volume; footprint unchanged', () => {
     const g1 = cylinderGeometry(templates, diameterM, heightM, 1);
     const g2 = cylinderGeometry(templates, diameterM, heightM, 2);
-    expect(Math.abs(totalArea(g2.surfaces, 'wall') - 2 * totalArea(g1.surfaces, 'wall'))).toBeLessThan(EPS);
+    expect(
+      Math.abs(totalArea(g2.surfaces, 'wall') - 2 * totalArea(g1.surfaces, 'wall')),
+    ).toBeLessThan(EPS);
     expect(Math.abs(g2.volume - 2 * g1.volume)).toBeLessThan(EPS);
     expect(g2.floorArea).toBe(g1.floorArea);
   });
@@ -93,7 +100,9 @@ describe('domeGeometry (pure, closed forms)', () => {
     expect(Math.abs(g.volume - (2 / 3) * Math.PI * r ** 3)).toBeLessThan(EPS);
 
     // total curved-surface area equals the hemisphere's own closed form 2*pi*r^2
-    const curvedTotal = g.surfaces.filter((s) => s.id !== 'floor').reduce((sum, s) => sum + s.area, 0);
+    const curvedTotal = g.surfaces
+      .filter((s) => s.id !== 'floor')
+      .reduce((sum, s) => sum + s.area, 0);
     expect(Math.abs(curvedTotal - 2 * Math.PI * r * r)).toBeLessThan(EPS);
   });
 
@@ -127,17 +136,26 @@ describe('assemble(): shape/storeys end to end', () => {
     ['cylinder', 2],
     ['dome', 1],
     ['box', 2],
-  ] as const)('shape=%s storeys=%s assembles to a request the engine accepts, finite KPIs', (shape, storeys) => {
-    const design: ShelterDesign = { ...defaults, shape, storeys };
-    const request = assemble(design);
-    const result = simulate(request); // throws EngineError if validateRequest rejects it
-    expect(Number.isFinite(result.kpis.meanIndoorTemp)).toBe(true);
-    expect(Number.isFinite(result.kpis.minIndoorTemp)).toBe(true);
-    expect(Number.isFinite(result.kpis.tempAt0600)).toBe(true);
-  });
+  ] as const)(
+    'shape=%s storeys=%s assembles to a request the engine accepts, finite KPIs',
+    (shape, storeys) => {
+      const design: ShelterDesign = { ...defaults, shape, storeys };
+      const request = assemble(design);
+      const result = simulate(request); // throws EngineError if validateRequest rejects it
+      expect(Number.isFinite(result.kpis.meanIndoorTemp)).toBe(true);
+      expect(Number.isFinite(result.kpis.minIndoorTemp)).toBe(true);
+      expect(Number.isFinite(result.kpis.tempAt0600)).toBe(true);
+    },
+  );
 
   it('a cylinder with the same floor area and height as a box has less total wall area', () => {
-    const boxDesign: ShelterDesign = { ...defaults, shape: 'box', lengthM: 5, widthM: 5, heightM: 2.6 };
+    const boxDesign: ShelterDesign = {
+      ...defaults,
+      shape: 'box',
+      lengthM: 5,
+      widthM: 5,
+      heightM: 2.6,
+    };
     const boxFloorArea = boxDesign.lengthM * boxDesign.widthM;
     const cylinderDiameterM = 2 * Math.sqrt(boxFloorArea / Math.PI); // same floor area
     const cylinderDesign: ShelterDesign = {
@@ -149,7 +167,9 @@ describe('assemble(): shape/storeys end to end', () => {
 
     const boxRequest = assemble(boxDesign);
     const cylinderRequest = assemble(cylinderDesign);
-    expect(Math.abs(boxRequest.building.floorArea - cylinderRequest.building.floorArea)).toBeLessThan(1e-6);
+    expect(
+      Math.abs(boxRequest.building.floorArea - cylinderRequest.building.floorArea),
+    ).toBeLessThan(1e-6);
 
     const boxWallArea = totalArea(boxRequest.building.surfaces, 'wall');
     const cylinderWallArea = totalArea(cylinderRequest.building.surfaces, 'wall');
@@ -242,7 +262,11 @@ describe('POST /api/simulate/preview: shape/storeys validation + defaults (condi
     const withoutFields = { ...defaults };
     delete (withoutFields as Partial<ShelterDesign>).shape;
     delete (withoutFields as Partial<ShelterDesign>).storeys;
-    const a = await app.inject({ method: 'POST', url: '/api/simulate/preview', payload: withoutFields });
+    const a = await app.inject({
+      method: 'POST',
+      url: '/api/simulate/preview',
+      payload: withoutFields,
+    });
     const b = await app.inject({
       method: 'POST',
       url: '/api/simulate/preview',

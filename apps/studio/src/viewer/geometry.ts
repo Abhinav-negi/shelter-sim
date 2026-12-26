@@ -170,7 +170,10 @@ interface WindowMargins {
   lintelM: number;
 }
 
-const FIXED_WINDOW_MARGINS: WindowMargins = { sillM: WINDOW_SILL_M, lintelM: WINDOW_LINTEL_MARGIN_M };
+const FIXED_WINDOW_MARGINS: WindowMargins = {
+  sillM: WINDOW_SILL_M,
+  lintelM: WINDOW_LINTEL_MARGIN_M,
+};
 
 /** Q2F: a dome wall band's slant height (≈0.85m at a 5m-diameter dome) is
  *  shorter than the fixed 1.2m sill+lintel clearance, so `windowRect` always
@@ -275,7 +278,12 @@ function domeFacetsFor(design: ShelterDesign): DomeFacet[] {
         heightHigh,
         window:
           kind === 'wall'
-            ? windowRect(chordEstimate, slantHeight, design.windowWwr[orientation], scaledWindowMargins(slantHeight))
+            ? windowRect(
+                chordEstimate,
+                slantHeight,
+                design.windowWwr[orientation],
+                scaledWindowMargins(slantHeight),
+              )
             : null,
       });
     }
@@ -307,10 +315,20 @@ export function buildSceneGeometry(design: ShelterDesign, options: Options): Sce
   };
 
   if (shape === 'dome') {
-    return { ...base, buildingHeightM: design.lengthM / 2, walls: [], domeFacets: domeFacetsFor(design) };
+    return {
+      ...base,
+      buildingHeightM: design.lengthM / 2,
+      walls: [],
+      domeFacets: domeFacetsFor(design),
+    };
   }
   if (shape === 'cylinder') {
-    return { ...base, buildingHeightM: design.heightM * storeys, walls: cylinderWalls(design), domeFacets: [] };
+    return {
+      ...base,
+      buildingHeightM: design.heightM * storeys,
+      walls: cylinderWalls(design),
+      domeFacets: [],
+    };
   }
 
   // box (default) — byte-identical to the pre-G3 function (condition 1:

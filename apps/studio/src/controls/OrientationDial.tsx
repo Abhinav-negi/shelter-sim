@@ -87,7 +87,15 @@ export function OrientationDial({ value, onChange, min, max, step = 1 }: Orienta
         onKeyDown={onKeyDown}
         className="cursor-pointer touch-none outline-none focus-visible:[&>circle.ring]:stroke-accent"
       >
-        <circle className="ring" cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--hairline)" strokeWidth={1} />
+        <circle
+          className="ring"
+          cx={CENTER}
+          cy={CENTER}
+          r={RADIUS}
+          fill="none"
+          stroke="var(--hairline)"
+          strokeWidth={1}
+        />
         <text x={CENTER} y={10} textAnchor="middle" fontSize={9} fill="var(--ink-muted)">
           N
         </text>

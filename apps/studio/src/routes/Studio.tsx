@@ -6,7 +6,14 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import type { DesignSummary, Options, ShelterDesign } from '@shelter/studio-server';
-import { cancelAnsys, createDesign, getDesign, runSimulation, startAnsys, updateDesign } from '../api/designs';
+import {
+  cancelAnsys,
+  createDesign,
+  getDesign,
+  runSimulation,
+  startAnsys,
+  updateDesign,
+} from '../api/designs';
 import { previewSimulation } from '../api/simulate';
 import { ApiError } from '../api/client';
 import { AnsysTimer } from '../components/AnsysTimer';
@@ -24,7 +31,9 @@ const ShelterViewer = lazy(() =>
 // recharts is a big dependency (F1.md: installed for F2/F3's tools, adds no
 // weight until imported) — lazy so Landing/Login stay light, same reasoning
 // as ShelterViewer/three above.
-const ResultsPanel = lazy(() => import('../results/ResultsPanel').then((m) => ({ default: m.ResultsPanel })));
+const ResultsPanel = lazy(() =>
+  import('../results/ResultsPanel').then((m) => ({ default: m.ResultsPanel })),
+);
 
 function resolveLatLon(design: ShelterDesign, options: Options) {
   const location = design.location;
@@ -40,7 +49,15 @@ function errorMessage(err: unknown, fallback: string): string {
 /** The route body once options + design are both loaded — split out so a
  * failed GET /api/options can be retried by remounting this (F3.md condition
  * 3: errors say what happened and offer a retry). */
-function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: boolean; options: Options }) {
+function StudioLoaded({
+  id,
+  isNew,
+  options,
+}: {
+  id: string | undefined;
+  isNew: boolean;
+  options: Options;
+}) {
   const navigate = useNavigate();
   const design = useShelterDesign((s) => s.design);
   const dirty = useShelterDesign((s) => s.dirty);
@@ -58,7 +75,9 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
   const [runError, setRunError] = useState<string | null>(null);
   const [hour, setHour] = useState(12);
   const [ansysStartedAt, setAnsysStartedAt] = useState<string | null>(null);
-  const [ansysState, setAnsysState] = useState<'idle' | 'starting' | 'cancelling' | 'error'>('idle');
+  const [ansysState, setAnsysState] = useState<'idle' | 'starting' | 'cancelling' | 'error'>(
+    'idle',
+  );
   const [ansysError, setAnsysError] = useState<string | null>(null);
   const [ansysConfirmOpen, setAnsysConfirmOpen] = useState(false);
   const [ansysCancelConfirmOpen, setAnsysCancelConfirmOpen] = useState(false);
@@ -119,7 +138,9 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
     setSaveState('saving');
     setSaveError(null);
     try {
-      const result = savedId ? await updateDesign(savedId, name, design) : await createDesign(name, design);
+      const result = savedId
+        ? await updateDesign(savedId, name, design)
+        : await createDesign(name, design);
       loadDesign(result.design); // clears `dirty` (store.ts's loadDesign)
       setName(result.name);
       lastSavedNameRef.current = result.name;
@@ -243,7 +264,8 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
   const { lat, lon } = resolveLatLon(design, options);
   const altitude = sunAngle(lat, lon, design.date, hour).altitude;
   const hasUnsavedChanges = dirty || name !== lastSavedNameRef.current || savedId === null;
-  const saveStateLabel = saveState === 'saving' ? 'Saving…' : hasUnsavedChanges ? 'Unsaved changes' : 'Saved';
+  const saveStateLabel =
+    saveState === 'saving' ? 'Saving…' : hasUnsavedChanges ? 'Unsaved changes' : 'Saved';
 
   return (
     // Fixed to (viewport - AppShell's header, measured ~54px, rounded up for
@@ -266,7 +288,11 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
           className="min-w-0 basis-full bg-transparent text-sm font-medium text-ink outline-none focus-visible:underline sm:basis-auto sm:flex-1"
         />
         <span className="shrink-0 text-xs text-ink-muted">{saveStateLabel}</span>
-        <Button variant="secondary" onClick={() => handleSaveDesign().catch(() => {})} disabled={saveState === 'saving'}>
+        <Button
+          variant="secondary"
+          onClick={() => handleSaveDesign().catch(() => {})}
+          disabled={saveState === 'saving'}
+        >
           Save design
         </Button>
         <Button variant="primary" onClick={handleSaveRun} disabled={runState === 'saving'}>
@@ -289,16 +315,24 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
         )}
       </div>
       {saveState === 'error' && saveError ? (
-        <p className="border-b border-hairline px-4 py-1.5 text-xs text-thermal-hottest sm:px-6">{saveError}</p>
+        <p className="border-b border-hairline px-4 py-1.5 text-xs text-thermal-hottest sm:px-6">
+          {saveError}
+        </p>
       ) : null}
       {runState === 'error' && runError ? (
-        <p className="border-b border-hairline px-4 py-1.5 text-xs text-thermal-hottest sm:px-6">{runError}</p>
+        <p className="border-b border-hairline px-4 py-1.5 text-xs text-thermal-hottest sm:px-6">
+          {runError}
+        </p>
       ) : null}
       {runState === 'done' ? (
-        <p className="border-b border-hairline px-4 py-1.5 text-xs text-ink-muted sm:px-6">Run saved.</p>
+        <p className="border-b border-hairline px-4 py-1.5 text-xs text-ink-muted sm:px-6">
+          Run saved.
+        </p>
       ) : null}
       {ansysState === 'error' && ansysError ? (
-        <p className="border-b border-hairline px-4 py-1.5 text-xs text-thermal-hottest sm:px-6">{ansysError}</p>
+        <p className="border-b border-hairline px-4 py-1.5 text-xs text-thermal-hottest sm:px-6">
+          {ansysError}
+        </p>
       ) : null}
 
       <ConfirmDialog
@@ -336,7 +370,11 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
         <div className="flex h-[45vh] shrink-0 flex-col lg:order-2 lg:h-auto lg:min-h-0 lg:flex-1">
           <div className="relative min-h-0 flex-1">
             <Suspense
-              fallback={<div className="flex h-full items-center justify-center text-sm text-ink-muted">Loading viewer…</div>}
+              fallback={
+                <div className="flex h-full items-center justify-center text-sm text-ink-muted">
+                  Loading viewer…
+                </div>
+              }
             >
               <ShelterViewer design={design} options={options} hour={hour} interactive />
             </Suspense>
@@ -353,8 +391,12 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
               className="shelter-slider flex-1"
               aria-label="Time of day"
             />
-            <span className="w-14 shrink-0 text-right font-mono text-xs text-ink">{hour.toFixed(1)}h</span>
-            {altitude < 0 ? <span className="shrink-0 text-xs text-ink-muted">Sun below horizon</span> : null}
+            <span className="w-14 shrink-0 text-right font-mono text-xs text-ink">
+              {hour.toFixed(1)}h
+            </span>
+            {altitude < 0 ? (
+              <span className="shrink-0 text-xs text-ink-muted">Sun below horizon</span>
+            ) : null}
           </div>
         </div>
 
@@ -363,8 +405,15 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
         </aside>
 
         <aside className="shrink-0 border-hairline lg:order-3 lg:w-95 lg:overflow-y-auto lg:border-l">
-          <Suspense fallback={<div className="px-4 py-6 text-xs text-ink-muted">Loading results…</div>}>
-            <ResultsPanel status={preview.status} data={preview.data} error={preview.error} onRetry={preview.retry} />
+          <Suspense
+            fallback={<div className="px-4 py-6 text-xs text-ink-muted">Loading results…</div>}
+          >
+            <ResultsPanel
+              status={preview.status}
+              data={preview.data}
+              error={preview.error}
+              onRetry={preview.retry}
+            />
           </Suspense>
         </aside>
       </div>
@@ -377,7 +426,15 @@ function StudioLoaded({ id, isNew, options }: { id: string | undefined; isNew: b
  * only re-fetched, on a fresh mount's effect — F3.md's May-touch list doesn't
  * include design/useOptions.ts, so this is the retry path available without
  * changing it). */
-function StudioOptionsGate({ id, isNew, onRetry }: { id: string | undefined; isNew: boolean; onRetry: () => void }) {
+function StudioOptionsGate({
+  id,
+  isNew,
+  onRetry,
+}: {
+  id: string | undefined;
+  isNew: boolean;
+  onRetry: () => void;
+}) {
   const { options, error } = useOptions();
 
   if (error) {

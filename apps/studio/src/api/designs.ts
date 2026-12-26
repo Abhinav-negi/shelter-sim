@@ -1,7 +1,12 @@
 // Designs + simulations routes, API.md §8/§9. Shapes are typed from
 // @shelter/studio-server (DesignSummary, SimulationSummary, SimulationFull),
 // never hand-copied (condition 2).
-import type { DesignSummary, ShelterDesign, SimulationFull, SimulationSummary } from '@shelter/studio-server';
+import type {
+  DesignSummary,
+  ShelterDesign,
+  SimulationFull,
+  SimulationSummary,
+} from '@shelter/studio-server';
 import { del, get, post, put } from './client';
 
 export const listDesigns = () => get<DesignSummary[]>('/designs');

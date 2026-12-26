@@ -40,7 +40,11 @@ export function Login() {
       <p className="mt-1 text-sm text-ink-muted">Continue to your shelters.</p>
 
       <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5" noValidate>
-        <FieldRow label="Email" htmlFor="email" error={error?.field === 'email' ? error.message : undefined}>
+        <FieldRow
+          label="Email"
+          htmlFor="email"
+          error={error?.field === 'email' ? error.message : undefined}
+        >
           <Input
             id="email"
             type="email"
@@ -64,7 +68,9 @@ export function Login() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </FieldRow>
-        {error && !error.field ? <p className="text-xs text-thermal-hottest">{error.message}</p> : null}
+        {error && !error.field ? (
+          <p className="text-xs text-thermal-hottest">{error.message}</p>
+        ) : null}
         <Button type="submit" disabled={loading}>
           {loading ? 'Logging in…' : 'Log in'}
         </Button>

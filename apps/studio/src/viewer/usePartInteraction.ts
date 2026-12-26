@@ -56,7 +56,12 @@ const SELECT_TINT = 0.55;
 /** Blends `base` toward `accent` for hover/selected — stronger for selected
  *  (G4.md condition 2: "hover = subtle accent tint, selected = stronger").
  *  Memoised by the caller (cheap, but a new `Color` per render otherwise). */
-export function useTintedColor(base: string, accent: string, isSelected: boolean, isHovered: boolean): string {
+export function useTintedColor(
+  base: string,
+  accent: string,
+  isSelected: boolean,
+  isHovered: boolean,
+): string {
   return useMemo(() => {
     if (isSelected) return new Color(base).lerp(new Color(accent), SELECT_TINT).getStyle();
     if (isHovered) return new Color(base).lerp(new Color(accent), HOVER_TINT).getStyle();
