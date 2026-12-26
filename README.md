@@ -4,6 +4,8 @@ ShelterSim predicts how warm a passive-solar shelter stays through a cold Ladakh
 seconds instead of being built and found wrong. It was built for Smart India Hackathon problem statement 26051 (DRDO /
 DIHAR Leh).
 
+![ShelterSim Studio: a 3D shelter in Leh, with its design controls on the left and simulated results on the right](docs/screenshot.png)
+
 ## Features
 
 - **Live 3D design:** shape a shelter (box, cylinder or dome, one or two storeys), then click a part of the model to
