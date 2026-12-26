@@ -7,6 +7,9 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:./dev.db
+      DATABASE_PROVIDER: sqlite
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,6 +31,16 @@ jobs:
 
       - name: Format check
         run: npm run format:check
+
+      - name: Build the packages the tests import
+        run: npm run build --workspace @shelter/engine --workspace @shelter/data
+
+      - name: Set up the web app's test database
+        working-directory: apps/web
+        run: |
+          node prisma/generate-schema.mjs sqlite
+          npx prisma db push --schema=prisma/schema.generated.prisma
+          npx tsx prisma/seed.ts
 
       - name: THE HARD GATE
         run: npx vitest run packages/engine/test/gate.test.ts

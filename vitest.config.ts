@@ -18,6 +18,8 @@ import { defineConfig } from 'vitest/config';
 // independent of this specific crash mode.
 export default defineConfig({
   test: {
+    // Studio's component tests need a browser-like page; the rest run in Node.
+    environmentMatchGlobs: [['apps/studio/src/**', 'jsdom']],
     fileParallelism: false,
     poolOptions: {
       forks: {
